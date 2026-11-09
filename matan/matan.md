@@ -3472,3 +3472,113 @@ $$ \lim_{x \to \pm\infty} \left( 1 + \frac{1}{x} \right)^x = e $$
 - **4)** $\lim_{x \to 0} \frac{e^x - 1}{x} = \left\{ \begin{matrix} \text{замена} \\ t = e^x - 1 \to 0 \\ x = \ln(1+t) \end{matrix} \right\} = \lim_{t \to 0} \frac{t}{\ln(1+t)} = \frac{1}{\lim_{t \to 0} \frac{\ln(1+t)}{t}} = 1$.
   $\left( \lim_{x \to 0} \frac{t(x)}{\ln(1+t(x))} = 1, \text{ где } t(x) = e^x-1 \to 0 \text{ при } x \to 0, \text{ и } t(x) \neq 0 \text{ в проколотой окрестности } x=0 \right)$.
 - **5)** $\lim_{x \to 0} \frac{(1+x)^\alpha - 1}{x} = \lim_{x \to 0} \frac{e^{\alpha \ln(1+x)} - 1}{\alpha \ln(1+x)} \cdot \lim_{x \to 0} \frac{\alpha \ln(1+x)}{x} = 1 \cdot \alpha \cdot 1 = \alpha$.
+
+### §2. Предел монотонной функции. Верхний и нижний пределы
+
+- **Определение.** $f(x)$ монотонно возрастает [убывает] на $D$, если $\forall x_1, x_2 \in D$ из $x_1 < x_2 \Rightarrow f(x_1) \le f(x_2)$ [$f(x_1) \ge f(x_2)$].
+
+
+- Обычно мы рассматриваем монотонность функций на промежутках $\langle a, b \rangle$.
+
+- **Теорема (о пределе монотонной функции)**
+
+  **1)** Пусть $D \subset (-\infty; a]$, и $a \in \text{Lim} D$. ($a \in \mathbb{R}$ или $a = +\infty$). Монотонная функция $f: D \to \mathbb{R}$ имеет (конечный или бесконечный) предел при $x \to a$ по множеству $D$:
+  
+  * а) если $f(x) \nearrow$ на $D$, то $\lim_{x \to a, x \in D} f(x) = \sup_{D} f(x)$; (если $f(x)$ ограничена сверху, то предел конечен).
+  * б) если $f(x) \downarrow$ на $D$, то $\lim_{x \to a, x \in D} f(x) = \inf_{D} f(x)$; (если $f(x)$ ограничена снизу, то предел конечен).
+
+  **2)** Пусть $D \subset [a; +\infty)$, $a \in \text{Lim} D$. Монотонная функция $f: D \to \mathbb{R}$ имеет $\lim_{x \to a, x \in D} f(x)$:
+  
+  * а) если $f(x) \nearrow$ на $D$, то $\lim_{x \to a, x \in D} f(x) = \inf_{D} f(x)$; (если $f(x)$ ограничена снизу, то предел конечен).
+  * б) если $f(x) \downarrow$ на $D$, то $\lim_{x \to a, x \in D} f(x) = \sup_{D} f(x)$; (если $f(x)$ ограничена сверху, то предел конечен).
+
+- **Доказательство 1(а).** 
+  Пусть $f(x) \nearrow$ на $D \subset (-\infty; a]$, $a \in \text{Lim} D$. 
+  Пусть $M = \sup_{D} f(x)$.
+  
+  Если $M \in \mathbb{R}$, то для произвольного $\varepsilon > 0 \quad \exists x_1 \in D: f(x_1) > M - \varepsilon$.
+  Обозначим $x_1 = a - \delta, \delta > 0$, если $a \in \mathbb{R}$;
+  $x_1 = \frac{1}{\delta}$, если $a = +\infty$.
+  
+  Так как $f(x) \nearrow$ на $D$, то $\forall x \in (x_1; a) \cap D$ (то есть $\forall x \in \mathring{U}_\delta(a) \cap D$)
+  $M - \varepsilon < f(x_1) \le f(x) \le M < M + \varepsilon$,
+  то есть $|f(x) - M| < \varepsilon$,
+  то есть $\lim_{x \to a, x \in D} f(x) = M$.
+  
+  Для $M = +\infty$ — то же самое, только вместо $M-\varepsilon$ возьмём $\frac{1}{\varepsilon}$, $f(x_1) > \frac{1}{\varepsilon}$, и
+  $\forall x \in \mathring{U}_\delta(a) \cap D \quad f(x) \ge f(x_1) > \frac{1}{\varepsilon}$.
+
+---
+
+#### п. 2. Верхний и нижний пределы функции
+
+- Пусть $D \subset \mathbb{R}, a \in \text{Lim} D, a \in \overline{\mathbb{R}}$, и $f: D \to \mathbb{R}$ — некоторая функция.
+
+
+- Обозначим $u(\delta) = \sup_{\mathring{U}_\delta(a) \cap D} f(x)$ и $l(\delta) = \inf_{\mathring{U}_\delta(a) \cap D} f(x)$, где $\delta > 0$,
+  $u(\delta), l(\delta) : (0; +\infty) \to \overline{\mathbb{R}}$.
+
+- **Теорема.** Существует $\lim_{x \to a, x \in D} f(x) \Leftrightarrow \overline{\lim}_{x \to a, x \in D} f(x) = \underline{\lim}_{x \to a, x \in D} f(x)$
+
+- **Доказательство.**
+  
+  **(1) Для конечного предела:**
+  $\Rightarrow$ Пусть $\lim_{x \to a, x \in D} f(x) = A \in \mathbb{R}$. Тогда для произвольного $\varepsilon > 0 \quad \exists \delta_0 > 0: \forall x \in \mathring{U}_{\delta_0}(a) \cap D \quad |f(x) - A| < \frac{\varepsilon}{2}$,
+  то есть $A - \frac{\varepsilon}{2} < f(x) < A + \frac{\varepsilon}{2}$.
+  
+  Следовательно, $u(\delta) = \sup_{\mathring{U}_\delta(a) \cap D} f(x) \le A + \frac{\varepsilon}{2}$ и $l(\delta) = \inf_{\mathring{U}_\delta(a) \cap D} f(x) \ge A - \frac{\varepsilon}{2}$.
+  
+  Так как $u(\delta) \nearrow$ и $l(\delta) \downarrow$, то $\forall \delta \in (0; \delta_0) \quad u(\delta) \le A + \frac{\varepsilon}{2}$ и $l(\delta) \ge A - \frac{\varepsilon}{2}$,
+  следовательно, $\lim_{\delta \to +0} u(\delta) = \overline{\lim}_{x \to a, x \in D} f(x) \le A + \frac{\varepsilon}{2}$ и $\lim_{\delta \to +0} l(\delta) = \underline{\lim}_{x \to a, x \in D} f(x) \ge A - \frac{\varepsilon}{2}$.
+  
+  Следовательно, $0 \le \overline{\lim}_{x \to a, x \in D} f(x) - \underline{\lim}_{x \to a, x \in D} f(x) \le \varepsilon$.
+  Так как $\varepsilon > 0$ — произвольно, то $\overline{\lim}_{x \to a, x \in D} f(x) = \underline{\lim}_{x \to a, x \in D} f(x)$.
+
+  $\Leftarrow$ Пусть $\overline{\lim}_{x \to a, x \in D} f(x) = \underline{\lim}_{x \to a, x \in D} f(x) = A \in \mathbb{R}$.
+  Тогда для произвольного $\varepsilon > 0 \quad \exists \delta_0 > 0: \forall \delta \in (0; \delta_0) \quad A - \varepsilon < l(\delta) \le u(\delta) < A + \varepsilon$.
+  
+  Так как $\forall x \in \mathring{U}_\delta(a) \cap D \quad l(\delta) \le f(x) \le u(\delta)$, то
+  $\forall \delta \in (0; \delta_0) \quad \forall x \in \mathring{U}_\delta(a) \cap D \quad A - \varepsilon < l(\delta) \le f(x) \le u(\delta) < A + \varepsilon$,
+  то есть $|f(x) - A| < \varepsilon$.
+  Значит, $\lim_{x \to a, x \in D} f(x) = A$.
+
+  **(2) Для $A = +\infty$ (для $-\infty$ аналогично):**
+  $\Rightarrow$ Пусть $\lim_{x \to a, x \in D} f(x) = +\infty$, тогда для произвольного $\varepsilon > 0 \quad \exists \delta_0 > 0: \forall x \in \mathring{U}_{\delta_0}(a) \cap D \quad f(x) > \frac{1}{\varepsilon}$.
+  Тогда $l(\delta) = \inf_{\mathring{U}_\delta(a) \cap D} f(x) \ge \frac{1}{\varepsilon}$.
+  
+  Так как $l(\delta) \downarrow$, то $\forall \delta \in (0; \delta_0) \quad l(\delta) \ge \frac{1}{\varepsilon}$, следовательно, $\lim_{\delta \to +0} l(\delta) \ge \frac{1}{\varepsilon}$.
+  Так как $\varepsilon > 0$ произвольно, то $\lim_{x \to a, x \in D} l(\delta) = +\infty$, тем более, $\overline{\lim}_{x \to a, x \in D} f(x) \ge \underline{\lim}_{x \to a, x \in D} f(x) = +\infty$.
+
+  $\Leftarrow$ Пусть $\underline{\lim}_{x \to a, x \in D} f(x) = \overline{\lim}_{x \to a, x \in D} f(x) = +\infty$, тогда для произвольного $\varepsilon > 0 \quad \exists \delta_0 > 0: \forall \delta \in (0; \delta_0) \quad l(\delta) > \frac{1}{\varepsilon}$.
+  Так как $\forall x \in \mathring{U}_\delta(a) \cap D \quad f(x) \ge l(\delta)$, то $\forall x \in \mathring{U}_\delta(a) \cap D \quad f(x) > \frac{1}{\varepsilon}$, то есть $\lim_{x \to a, x \in D} f(x) = +\infty$. $\blacksquare$
+
+- **Теорема.** $\overline{\lim}_{x \to a, x \in D} f(x) = \sup_{\{x_n\}} \overline{\lim}_{n \to \infty} f(x_n)$, $\underline{\lim}_{x \to a, x \in D} f(x) = \inf_{\{x_n\}} \underline{\lim}_{n \to \infty} f(x_n)$, где $\sup$ и $\inf$ берутся по всем последовательностям $\{x_n\}: x_n \in D, x_n \to a, x_n \neq a \ \forall n$, и $\lim_{n \to \infty} f(x_n)$ существует.
+
+- **Доказательство.** 
+  **1)** Пусть $x_n \to a$ при $n \to \infty$, $\forall n \ x_n \in D$ и $x_n \neq a$. Тогда $\forall \delta > 0 \ \exists N: \forall n \ge N \quad x_n \in \mathring{U}_\delta(a) \cap D$.
+  Следовательно, $\forall \delta > 0 \ \exists N: \forall n \ge N \quad l(\delta) \le f(x_n) \le u(\delta)$.
+  
+  Если существует $\lim_{n \to \infty} f(x_n) = A$, то $l(\delta) \le A \le u(\delta)$. Устремим $\delta \to +0$:
+  Следовательно, $\underline{\lim}_{x \to a, x \in D} f(x) \le A \le \overline{\lim}_{x \to a, x \in D} f(x)$.
+
+---
+
+### §4. Эквивалентные функции. Сравнение функций. O-символика
+
+- **Определение.** Пусть $f, g: D \to \mathbb{R}$, $a \in \text{Lim} D$. 
+  $f(x) \in O(g(x))$ при $x \to a, x \in D$ («О большое»), если $f(x) = \alpha(x) \cdot g(x)$, где $\alpha(x)$ ограничена в некоторой $\mathring{U}_\delta(a) \cap D$.
+
+
+- $f(x)$ и $g(x)$ — функции одного порядка при $x \to a$, если $f(x) \in O(g(x))$ и $g(x) \in O(f(x))$ при $x \to a$ по множеству $D$.
+
+
+- **Определение.** $f(x) \in o(g(x))$ при $x \to a$ по множеству $D$ («о малое»), если $f(x) = \alpha(x) \cdot g(x)$, где $\lim_{x \to a, x \in D} \alpha(x) = 0$.
+
+
+- **Определение.** $f(x) \sim g(x)$ при $x \to a$ (эквивалентные функции), если $f(x) = \varphi(x) \cdot g(x)$, где $\lim_{x \to a, x \in D} \varphi(x) = 1$.
+
+
+- Если $g(x) \neq 0 \ \forall x \in \mathring{U}_\delta(a) \cap D$, то справедливы следующие утверждения:
+  * $f(x) \in O(g(x))$ при $x \to a, x \in D \Leftrightarrow \exists M > 0: \forall x \in \mathring{U}_\delta(a) \cap D \quad |\alpha(x)| = \left|\frac{f(x)}{g(x)}\right| \le M$
+  * $f(x) \in o(g(x))$ при $x \to a, x \in D \Leftrightarrow \lim_{x \to a, x \in D} \frac{f(x)}{g(x)} = 0$
+  * $f(x) \sim g(x)$ при $x \to a, x \in D \Leftrightarrow \lim_{x \to a, x \in D} \frac{f(x)}{g(x)} = 1$

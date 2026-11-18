@@ -3582,3 +3582,279 @@ $$ \lim_{x \to \pm\infty} \left( 1 + \frac{1}{x} \right)^x = e $$
   * $f(x) \in O(g(x))$ при $x \to a, x \in D \Leftrightarrow \exists M > 0: \forall x \in \mathring{U}_\delta(a) \cap D \quad |\alpha(x)| = \left|\frac{f(x)}{g(x)}\right| \le M$
   * $f(x) \in o(g(x))$ при $x \to a, x \in D \Leftrightarrow \lim_{x \to a, x \in D} \frac{f(x)}{g(x)} = 0$
   * $f(x) \sim g(x)$ при $x \to a, x \in D \Leftrightarrow \lim_{x \to a, x \in D} \frac{f(x)}{g(x)} = 1$
+
+  - **Лемма 1.** Если $f(x), g(x) \neq 0 \quad \forall x \in \mathring{U}_\delta(a)$ и $\lim_{x \to a} \frac{f(x)}{g(x)} = c$, $0 < |c| < +\infty$, то $f(x)$ и $g(x)$ — одного порядка при $x \to a$.
+
+- **Доказательство.**
+  Для $\varepsilon > 0 \quad \exists \delta_1 > 0: \quad \forall x \in \mathring{U}_{\delta_1}(a) \quad c - \varepsilon < \frac{f(x)}{g(x)} < c + \varepsilon$.
+
+  Для $c > 0$ выберем $\varepsilon = \frac{c}{2}$, тогда $\forall x \in \mathring{U}_{\delta_1}(a)$:
+  $$\frac{c}{2} < \frac{f(x)}{g(x)} < \frac{3c}{2}$$
+  $$\frac{c}{2} < \left|\frac{f(x)}{g(x)}\right| < \frac{3c}{2}, \qquad \frac{2}{3c} < \left|\frac{g(x)}{f(x)}\right| < \frac{2}{c}$$
+
+  $\left|\frac{f(x)}{g(x)}\right|$ и $\left|\frac{g(x)}{f(x)}\right|$ ограничены в проколотой окрестности точки $a$. (Для $c < 0$ — аналогично.) $\blacksquare$
+
+- **Пример.** $f(x) = x$ и $g(x) = x\left(2 + \sin\frac{1}{x}\right)$ — бесконечно малые одного порядка при $x \to 0$, так как:
+  * $g(x) = f(x) \cdot \left(2 + \sin\frac{1}{x}\right)$, $\left|2 + \sin\frac{1}{x}\right| \le 3 \quad \forall x \neq 0$,
+  * $f(x) = \frac{1}{2 + \sin\frac{1}{x}} \cdot g(x)$, $\left|\frac{1}{2 + \sin\frac{1}{x}}\right| = \frac{1}{2 + \sin\frac{1}{x}} \le 1 \quad \forall x \neq 0$,
+
+  при этом $\lim_{x \to 0} \frac{g(x)}{f(x)}$ не существует.
+
+- **Лемма 2.** Отношение $f \sim g$ рефлексивно, симметрично и транзитивно.
+
+- **Доказательство.**
+  * **Рефлексивность** — очевидна.
+  * **Симметричность:** если $f(x) = \varphi(x) \cdot g(x)$, $\lim_{x \to a} \varphi(x) = 1$, то $g(x) = \frac{1}{\varphi(x)} \cdot f(x)$ ($\varphi(x) \neq 0$ в некоторой $\mathring{U}_\delta(a)$) и $\lim_{x \to a} \frac{1}{\varphi(x)} = 1$.
+  * **Транзитивность:** если $f(x) = \varphi_1(x) \cdot g(x)$ ($f(x) \sim g(x)$), $g(x) = \varphi_2(x) \cdot h(x)$ ($g(x) \sim h(x)$ при $x \to a$), где $\lim_{x \to a} \varphi_1(x) = \lim_{x \to a} \varphi_2(x) = 1$, то
+    $$f(x) = \varphi_1(x)\varphi_2(x) \cdot h(x), \quad \lim_{x \to a} \varphi_1(x)\varphi_2(x) = 1,$$
+    то есть $f(x) \sim h(x)$ при $x \to a$. $\blacksquare$
+
+- **Пример.** $\sin x \cdot \sin\frac{1}{x} \sim x \cdot \sin\frac{1}{x}$ при $x \to 0$, так как
+  $$\sin x \cdot \sin\frac{1}{x} = \underbrace{\left(\frac{\sin x}{x}\right)}_{\to 1 \text{ при } x \to 0} \cdot x \cdot \sin\frac{1}{x}$$
+
+- **Лемма 3.** Если $f(x) \sim f_1(x)$, $g(x) \sim g_1(x)$ при $x \to a, \; x \in D$, то
+  $$f(x) \cdot g(x) \sim f_1(x) \cdot g_1(x), \qquad \frac{f(x)}{g(x)} \sim \frac{f_1(x)}{g_1(x)} \quad \text{при } x \to a, \; x \in D \quad \left(\text{если } g_1(x) \neq 0 \;\; \forall x \in \mathring{U}_\delta(a) \cap D\right).$$
+
+- **Доказательство.**
+  Пусть $f(x) = \varphi(x) \cdot f_1(x)$, $g(x) = \psi(x) \cdot g_1(x)$, где $\varphi(x), \psi(x) \to 1$ при $x \to a, \; x \in D$.
+
+  * **1)** Тогда $f(x) \cdot g(x) = \underbrace{\varphi(x) \cdot \psi(x)}_{\to 1 \text{ при } x \to a, \; x \in D} \cdot f_1(x) \cdot g_1(x) \sim f_1(x) \cdot g_1(x)$.
+
+  * **2)** $\frac{f(x)}{g(x)} = \frac{\varphi(x)}{\psi(x)} \cdot \frac{f_1(x)}{g_1(x)}$.
+    Пусть $g_1(x) \neq 0 \quad \forall x \in \mathring{U}_\delta(a) \cap D$.
+    Так как $\lim_{x \to a} \psi(x) = 1$, то $\exists \delta_1 > 0: \quad \psi(x) \neq 0 \quad \forall x \in \mathring{U}_{\delta_1}(a) \cap D$.
+    Тогда $g(x) = \psi(x) \cdot g_1(x) \neq 0 \quad \forall x \in \mathring{U}_{\delta_0}(a) \cap D$, где $\delta_0 = \min(\delta; \delta_1)$.
+    Так как $\frac{\varphi(x)}{\psi(x)} \to 1$ при $x \to a, \; x \in D$, то $\frac{f(x)}{g(x)} \sim \frac{f_1(x)}{g_1(x)}$ при $x \to a, \; x \in D$. $\blacksquare$
+
+- **Теорема 1.** Если существует $\lim_{\substack{x \to a \\ x \in D}} \frac{f_1(x)}{g_1(x)} = A \in \overline{\mathbb{R}}$, $f(x) \sim f_1(x)$, $g(x) \sim g_1(x)$ при $x \to a, \; x \in D$, то
+  $$\lim_{\substack{x \to a \\ x \in D}} \frac{f(x)}{g(x)} = A.$$
+
+- **Доказательство.** Следует из леммы 3:
+  $$\frac{f(x)}{g(x)} = \underbrace{\varphi(x)}_{\to 1} \cdot \frac{f_1(x)}{g_1(x)} \quad \text{при } x \to a, \; x \in D. \qquad \blacksquare$$
+
+- **Таблица эквивалентных бесконечно малых** *(следует из 1-го и 2-го замечательных пределов)*:
+  При $x \to 0$:
+  * $\sin x \sim x$
+  * $\operatorname{tg} x \sim x$
+  * $\arcsin x \sim x$
+  * $\operatorname{arctg} x \sim x$
+  * $1 - \cos x \sim \frac{x^2}{2}$
+  * $e^x - 1 \sim x$
+  * $\ln(1 + x) \sim x$
+  * $a^x - 1 \sim x \cdot \ln a$
+  * $(1 + x)^\alpha - 1 \sim \alpha x$
+
+- **Пример.**
+  $$\lim_{x \to +0} \frac{\sin^2(3\sqrt{x}) \cdot \left(e^{1 - \cos 2x} - 1\right)}{\operatorname{tg}\sqrt{\ln(1 + 9x^6)}} = \lim_{x \to +0} \frac{9x \cdot 2x^2}{3x^3} = 6$$
+  При $x \to +0$:
+  * $\sin^2(3\sqrt{x}) \sim (3\sqrt{x})^2 = 9x$
+  * $e^{1 - \cos 2x} - 1 \sim \underbrace{1 - \cos 2x}_{\to 0} \sim \frac{(2x)^2}{2} = 2x^2$
+  * $\operatorname{tg}\sqrt{\ln(1 + 9x^6)} \sim \underbrace{\sqrt{\ln(1 + 9x^6)}}_{\to 0} \sim \sqrt{9x^6} = 3x^3$
+
+- **Некоторые свойства $O$ и $o$** (при $x \to a, \; x \in D$):
+  * **1)** $O(g(x)) + O(g(x)) \subset O(g(x))$ при $x \to a, \; x \in D$
+    *Доказательство.* Пусть $f_1(x) \in O(g(x))$, то есть $f_1(x) = \alpha_1(x) \cdot g(x)$, и $f_2(x) \in O(g(x))$, то есть $f_2(x) = \alpha_2(x) \cdot g(x)$, где $|\alpha_1(x)| \le C_1 \quad \forall x \in \mathring{U}_{\delta_1}(a) \cap D$, $|\alpha_2(x)| \le C_2 \quad \forall x \in \mathring{U}_{\delta_2}(a) \cap D$. Тогда
+    $$f_1(x) + f_2(x) = (\alpha_1(x) + \alpha_2(x)) \cdot g(x) \in O(g(x)) \quad \text{при } x \to a, \; x \in D,$$
+    так как $|\alpha_1(x) + \alpha_2(x)| \le |\alpha_1(x)| + |\alpha_2(x)| \le C_1 + C_2 \quad \forall x \in \mathring{U}_\delta(a) \cap D$, $\delta = \min(\delta_1, \delta_2)$.
+  * **2)** $O(c \cdot g(x)) \subset O(g(x)), \quad c \neq 0$
+    *Доказательство.* Пусть $f(x) = \underbrace{\alpha(x)}_{\text{ограничена}} \cdot c \cdot g(x) = \underbrace{(\alpha(x) \cdot c)}_{\text{ограничена}} \cdot g(x)$.
+  * **3)** $O(O(g(x))) \subset O(g(x))$
+  * **4)** $O(g(x)) + o(g(x)) \subset O(g(x))$
+  * **5)** $o(g(x)) + o(g(x)) \subset o(g(x))$
+  * **6)** $o(c \cdot g(x)) \subset o(g(x)), \quad c \neq 0$
+  * **7)** $O(o(g(x))) \subset o(g(x))$
+  * **8)** $o(O(g(x))) \subset o(g(x))$
+  * **9)** $o(o(g(x))) \subset o(g(x))$
+  *(Свойства 4–9: $o$ — частный случай $O$, доказательство аналогично.)*
+
+- **Свойства для степенных функций:**
+  * **При $x \to 0$:**
+    * **1)** $x^m \in o(x^n), \quad m > n$
+    * **2)** $x^m \cdot o(x^n) \subset o(x^{m+n})$
+    * **3)** $o(x^m) \cdot o(x^n) \subset o(x^{m+n})$
+    * **4)** $o(x^m) + o(x^n) \subset o(x^m), \quad m \le n$
+    * Пример: $o(x^2) + o(x^3) + o(x^4) \subset o(x^2)$ при $x \to 0$.
+  * **При $x \to \pm\infty$:**
+    * **1)** $x^m \in o(x^n), \quad m < n$
+    * **2)** $x^m \cdot o(x^n) \subset o(x^{m+n})$
+    * **3)** $o(x^m) \cdot o(x^n) \subset o(x^{m+n})$
+    * **4)** $o(x^m) + o(x^n) \subset o(x^m), \quad m > n$ *(на доске $m > n$, верно и при $m \ge n$)*
+  *(И аналогично для $O$.)*
+
+- **Доказательство** *(при $x \to 0$; для $x \to \infty$ — аналогично)*:
+  * **1)** $x^m = \underbrace{x^{m-n}}_{\to 0 \text{ при } x \to 0, \text{ т.к. } m > n} \cdot x^n \in o(x^n)$.
+  * **2)** Пусть $g(x) \in o(x^n)$, то есть $g(x) = \alpha(x) \cdot x^n$, где $\alpha(x) \to 0$ при $x \to 0$, тогда
+    $$x^m \cdot g(x) = x^m \cdot \alpha(x) \cdot x^n = \underbrace{\alpha(x)}_{\to 0} \cdot x^{m+n} \in o(x^{m+n}).$$
+  * **3)** Упражнение.
+  * **4)** Пусть $f(x) \in o(x^m)$, $g(x) \in o(x^n)$ при $x \to 0$, то есть $f(x) = \underbrace{\alpha_1(x)}_{\to 0} \cdot x^m$, $g(x) = \underbrace{\alpha_2(x)}_{\to 0} \cdot x^n$ при $x \to 0$, тогда
+    $$f(x) + g(x) = \alpha_1(x) \cdot x^m + \alpha_2(x) \cdot x^n = x^m\left(\underbrace{\alpha_2(x)}_{\to 0} \cdot \underbrace{x^{n-m}}_{\substack{\to 0, \; n > m \\ = 1, \; n = m}} + \underbrace{\alpha_1(x)}_{\to 0}\right) \in o(x^m). \qquad \blacksquare$$
+
+- **Теорема 2.**
+  $$f(x) \sim g(x) \quad \text{при } x \to a, \; x \in D \iff f(x) - g(x) \in o(g(x)) \quad (\in o(f(x))) \quad \text{при } x \to a, \; x \in D.$$
+
+- **Доказательство.**
+  * $(\Rightarrow)$ Пусть $f(x) \sim g(x)$ при $x \to a, \; x \in D$, тогда $f(x) = \varphi(x) \cdot g(x)$, где $\lim_{\substack{x \to a \\ x \in D}} \varphi(x) = 1$.
+    Тогда
+    $$f(x) - g(x) = \underbrace{(\varphi(x) - 1)}_{\to 0 \text{ при } x \to a, \; x \in D} \cdot g(x) \in o(g(x)) \quad \text{при } x \to a, \; x \in D.$$
+  * $(\Leftarrow)$ Пусть $f(x) - g(x) \in o(g(x))$ при $x \to a, \; x \in D$, то есть $f(x) - g(x) = \alpha(x) \cdot g(x)$, $\lim_{\substack{x \to a \\ x \in D}} \alpha(x) = 0$.
+    Тогда
+    $$f(x) = \underbrace{(\alpha(x) + 1)}_{\to 1 \text{ при } x \to a, \; x \in D} \cdot g(x) \sim g(x) \quad \text{при } x \to a, \; x \in D. \qquad \blacksquare$$
+
+- При $x \to 0$:
+  $$\begin{aligned}
+  \sin x &= x + o(x) \\
+  \operatorname{tg} x &= x + o(x) \\
+  1 - \cos x &= \frac{x^2}{2} + o(x^2) \quad \text{и так далее.}
+  \end{aligned}$$
+
+- **Пример.**
+  $$\lim_{x \to 0} \frac{x \cdot \sin(2x^2) - 1 + \cos 3x + \ln(1 + 2x^2)}{\sqrt{1 + 4x^2} - 1 + 3x^2 - \sin(x^3)}$$
+  Вспомогательные разложения:
+  * $x \cdot \sin(2x^2) \sim x \cdot 2x^2 = 2x^3 \implies x \cdot \sin(2x^2) = 2x^3 + o(x^3)$
+  * $1 - \cos 3x \sim \frac{(3x)^2}{2} \implies 1 - \cos 3x = \frac{9x^2}{2} + o(x^2)$
+  * $\ln(1 + 2x^2) \sim 2x^2 \implies \ln(1 + 2x^2) = 2x^2 + o(x^2)$
+  * $(1 + 4x^2)^{1/2} - 1 \sim \frac{1}{2} \cdot 4x^2 \implies (1 + 4x^2)^{1/2} - 1 = 2x^2 + o(x^2)$
+  * $\sin(x^3) = x^3 + o(x^3)$
+
+  Вычисление предела:
+  $$\begin{aligned}
+  \lim_{x \to 0} \frac{x \cdot \sin(2x^2) - 1 + \cos 3x + \ln(1 + 2x^2)}{\sqrt{1 + 4x^2} - 1 + 3x^2 - \sin(x^3)} &= \lim_{x \to 0} \frac{\overbrace{2x^3 + o(x^3)}^{\in o(x^2)} - \frac{9x^2}{2} + o(x^2) + 2x^2 + o(x^2)}{2x^2 + o(x^2) + 3x^2 \underbrace{- x^3 + o(x^3)}_{\in o(x^2)}} = \\
+  &= \lim_{x \to 0} \frac{\overbrace{-\frac{5}{2}x^2 + o(x^2)}^{\sim -\frac{5}{2}x^2}}{\underbrace{5x^2 + o(x^2)}_{\sim 5x^2}} = \lim_{x \to 0} \frac{-\frac{5}{2}x^2}{5x^2} = -\frac{1}{2}
+  \end{aligned}$$
+  *(Или разделить числитель и знаменатель на $x^2$.)*
+
+- **Определение.**
+  * Если при $x \to a$: $f(x) \sim c(x - a)^\alpha$, $c \neq 0, \; \alpha > 0$, или $f(x) = c(x - a)^\alpha + o\left((x - a)^\alpha\right)$, то $f(x)$ — **бесконечно малая порядка $\alpha$** относительно $(x - a)$ при $x \to a$. Выражение $c(x - a)^\alpha$ называется её **главной частью**.
+  * Если при $x \to a$: $f(x) \sim \frac{c}{(x - a)^\alpha}$, $c \neq 0, \; \alpha > 0$, то $f(x)$ — **бесконечно большая порядка $\alpha$** относительно $\frac{1}{x - a}$ при $x \to a$.
+  * При $x \to \pm\infty$ — аналогично: $f(x) \sim c x^\alpha$ (бесконечно большая), $f(x) \sim \frac{c}{x^\alpha}$ (бесконечно малая).
+
+- **Замечание.** Существуют бесконечно малые (и бесконечно большие), для которых не определён порядок:
+  * **1)** $f(x) = e^{-\frac{1}{x^2}} \in o(x^n)$ для любого $n > 0$:
+    $$\lim_{x \to 0} \frac{e^{-\frac{1}{x^2}}}{x^n} = \left\{ \begin{aligned} \frac{1}{x^2} &= t \to +\infty \\ x &= \pm\frac{1}{t^{1/2}} \end{aligned} \right\} = \pm\lim_{t \to +\infty} \frac{t^{n/2}}{e^t} = 0$$
+  * **2)** $f(x) = \frac{-1}{\ln|x|}$, $\quad x^n \in o\left(\frac{-1}{\ln|x|}\right)$ при $x \to 0 \quad \forall n > 0$:
+    $$\lim_{x \to 0} \frac{x^n}{\left(\frac{-1}{\ln|x|}\right)} = \left\{ \begin{aligned} |x| &= \frac{1}{t} \\ t &\to +\infty \end{aligned} \right\} = \pm\lim_{t \to +\infty} \frac{\ln t}{t^n} = 0$$
+
+- **Заплата № 1.** $\varlimsup_{n \to \infty} x_n$ — наибольший из частичных пределов $\{x_n\}$.
+  * *Доказательство.* Пусть $\varlimsup_{n \to \infty} x_n = \lim_{n \to \infty} z_n = a \in \mathbb{R}$, $\quad z_n = \sup_{k \ge n} x_k$.
+    $$\forall \varepsilon > 0 \quad \exists m \ge n: \quad z_n - \varepsilon < x_m \le z_n$$
+    $$k_1 = 1, \quad \exists n_1 \ge 1: \quad z_{k_1} - 1 < x_{n_1} \le z_{k_1}$$
+    $$k_2 = n_1 + 1, \quad \exists n_2 \ge k_2 > n_1: \quad z_{k_2} - \frac{1}{2} < x_{n_2} \le z_{k_2}$$
+    $$k_3 = n_2 + 1, \quad \exists n_3 \ge k_3 > n_2: \quad z_{k_3} - \frac{1}{3} < x_{n_3} \le z_{k_3}$$
+    $$\dots$$
+    $$k_m = n_{m-1} + 1, \quad \exists n_m \ge k_m > n_{m-1}: \quad \underbrace{z_{k_m} - \frac{1}{m}}_{\to a} < x_{n_m} \le \underbrace{z_{k_m}}_{\to a, \text{ т.к. } z_n \to a} \implies \lim_{m \to \infty} x_{n_m} = a$$
+    *(где $n_1 < n_2 < n_3 < \dots$, $k_m \ge m \to \infty$, $z_{k_m} \to a$).*
+
+## Глава V. Непрерывные функции
+
+- **Определение.** Функция $f: D \to \mathbb{R}$ ($D \subset \mathbb{R}$) называется **непрерывной** в точке $x_0 \in D$, если
+  $$\forall \varepsilon > 0 \quad \exists \delta > 0: \quad \forall x \in D \text{ из } |x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon.$$
+
+- **Замечание.**
+  * Если $x_0$ — изолированная точка множества $D$, то $f(x)$ непрерывна в точке $x_0$ всегда.
+  * Если $x_0 \in \operatorname{Lim} D$, то $f(x)$ непрерывна в точке $x_0 \iff \lim_{\substack{x \to x_0 \\ x \in D}} f(x) = f(x_0)$.
+
+- **Замечание.** Обычно мы рассматриваем функции $f: \langle a, b \rangle \to \mathbb{R}$. Для такой функции:
+  * $f(x)$ непрерывна в точке $x_0 \in (a, b) \iff \lim_{x \to x_0} f(x) = f(x_0)$;
+  * $f(x)$ непрерывна в точке $a \iff \lim_{x \to a + 0} f(x) = f(a)$;
+  * $f(x)$ непрерывна в точке $b \iff \lim_{x \to b - 0} f(x) = f(b)$.
+
+- Функция $f(x)$ **непрерывна на множестве $E \subset D$**, если она непрерывна в каждой точке этого множества.
+
+- **Теорема (критерий Гейне непрерывности функции).**
+  $f: D \to \mathbb{R}$ непрерывна в точке $x_0 \in D \iff \forall$ последовательности $\{x_n\}$: $x_n \in D$, $\lim_{n \to \infty} x_n = x_0$, выполняется $\lim_{n \to \infty} f(x_n) = f(x_0)$.
+
+- **Доказательство.**
+  Для изолированной точки — очевидно.
+  Для $x_0 \in \operatorname{Lim} D$:
+  * $(\Leftarrow)$ следует из критерия Гейне существования предела.
+  * $(\Rightarrow)$ Пусть $\lim_{\substack{x \to x_0 \\ x \in D}} f(x) = f(x_0)$. Пусть $\{x_n\}$ — произвольная последовательность: $x_n \in D$, $x_n \to x_0$ при $n \to \infty$.
+    Пусть $\varepsilon > 0$ — произвольное, тогда $\exists \delta > 0: \quad \forall x \in D$ из $|x - x_0| < \delta \implies |f(x) - f(x_0)| < \varepsilon$.
+    Для $\delta > 0 \quad \exists N: \quad \forall n \ge N \quad |x_n - x_0| < \delta$ и $x_n \in D$, следовательно, $\forall n \ge N \quad |f(x_n) - f(x_0)| < \varepsilon$, то есть $\lim_{n \to \infty} f(x_n) = f(x_0)$. $\blacksquare$
+
+- **Свойство.** Все элементарные функции непрерывны во всех точках, в которых они определены.
+
+- **Доказательство.**
+  Для основных элементарных функций:
+  * **1)** $y = c, \; c \in \mathbb{R}: \quad \lim_{x \to x_0} c = c$ — очевидно
+  * **2)** $y = x: \quad \lim_{x \to x_0} x = x_0$ — очевидно
+  * **3)** $y = a^x: \quad \lim_{x \to x_0} a^x = a^{x_0}$ (доказано)
+  * **4)** $y = \sin x: \quad \lim_{x \to x_0} \sin x = \sin x_0$ (доказано)
+
+  Непрерывность всех элементарных функций будет следовать из непрерывности арифметических операций, сложной функции и обратной функции *(например, $x^{\sqrt{2}} = e^{\sqrt{2}\ln x}$)*. $\blacksquare$
+
+- **Определение.** Если $f(x)$ определена в проколотой окрестности $\mathring{U}_\delta(x_0)$ точки $x_0$ и не является непрерывной в точке $x_0$ (или не определена в точке $x_0$), то $x_0$ называется **точкой разрыва** функции $f(x)$.
+  * **0)** $x_0$ — **точка устранимого разрыва** функции $f(x)$, если существует конечный $\lim_{x \to x_0} f(x) \neq f(x_0)$ (или $f(x)$ не определена в точке $x_0$).
+  * **1)** $x_0$ — **точка разрыва 1-го рода (скачка)**, если существуют конечные $\lim_{x \to x_0 - 0} f(x) \neq \lim_{x \to x_0 + 0} f(x)$.
+  * **2)** $x_0$ — **точка разрыва 2-го рода**, если хотя бы один из односторонних пределов бесконечен или не существует.
+
+- **Примеры:**
+  * **1)** $y = \operatorname{sign} x = \begin{cases} 1, & x > 0 \\ 0, & x = 0 \\ -1, & x < 0 \end{cases}$
+    $x = 0$ — точка разрыва 1-го рода, $\lim_{x \to -0} y = -1$, $\lim_{x \to +0} y = +1$.
+  * **2)** $y = |\operatorname{sign} x| = \begin{cases} 1, & x \neq 0 \\ 0, & x = 0 \end{cases}$
+    $x = 0$ — точка устранимого разрыва, $\lim_{x \to 0} y = 1 \neq y(0)$.
+  * **3)** $y = \sin\frac{1}{x}$ имеет разрыв 2-го рода в точке $x = 0$, так как $\lim_{x \to +0} \sin\frac{1}{x}$ и $\lim_{x \to -0} \sin\frac{1}{x}$ не существуют.
+  * **4)** Функция Дирихле:
+    $$D(x) = \begin{cases} 1, & x \in \mathbb{Q} \\ 0, & x \notin \mathbb{Q} \end{cases}$$
+    имеет разрыв 2-го рода в каждой точке.
+  * **5)** Функция Римана:
+    $$R(x) = \begin{cases} \frac{1}{n}, & x = \frac{m}{n} \in \mathbb{Q}, \; \frac{m}{n}\text{ — несократимая} \\ 0, & x \notin \mathbb{Q} \end{cases}$$
+    $\lim_{x \to a} R(x) = 0 \quad \forall a \in \mathbb{R}$. $R(x)$ непрерывна во всех $a \notin \mathbb{Q}$ и имеет устранимый разрыв во всех $a \in \mathbb{Q}$.
+
+### § 2. Основные свойства непрерывных функций
+
+- **Арифметические свойства непрерывных функций:**
+  Если $f, g: D \to \mathbb{R}$ непрерывны в точке $x_0 \in D$, то функции $f(x) \pm g(x)$, $f(x) \cdot g(x)$ непрерывны в точке $x_0$; если $g(x_0) \neq 0$, то $\frac{f(x)}{g(x)}$ непрерывна в точке $x_0$.
+  * *Доказательство.* Следует из арифметических свойств предела. Например,
+    $$\lim_{\substack{x \to x_0 \\ x \in D}} \frac{f(x)}{g(x)} = \frac{\lim_{\substack{x \to x_0 \\ x \in D}} f(x)}{\lim_{\substack{x \to x_0 \\ x \in D}} g(x)} = \frac{f(x_0)}{g(x_0)}, \quad \text{если } g(x_0) \neq 0. \qquad \blacksquare$$
+
+- **Порядковые свойства:**
+  * **1)** Если $f(x_0) > \alpha$ [$< \alpha$] и $f(x): D \to \mathbb{R}$ непрерывна в точке $x_0$, то
+    $$\exists \delta > 0: \quad \forall x \in U_\delta(x_0) \cap D \quad f(x) > \alpha \;\; [< \alpha].$$
+  * **2)** Если $f, g, h: D \to \mathbb{R}$, $f(x), g(x)$ непрерывны в точке $x_0$, $\forall x \in U_\delta(x_0) \cap D \quad f(x) \le h(x) \le g(x)$ и $f(x_0) = g(x_0)$, то $h(x)$ непрерывна в точке $x_0$.
+    *Доказательство (упражнение).*
+
+- **Теорема (непрерывность сложной функции).**
+  Если $f: D \to E$ непрерывна в точке $x_0 \in D$ и $g: E \to \mathbb{R}$ непрерывна в точке $y_0 = f(x_0) \in E$, то $(g \circ f): D \to \mathbb{R}$ непрерывна в точке $x_0$.
+
+- **Доказательство.**
+  Пусть $\{x_n\}$ — произвольная последовательность: $x_n \in D$, $\lim_{n \to \infty} x_n = x_0$. Тогда по критерию Гейне: $\lim_{n \to \infty} f(x_n) = f(x_0)$, при этом $f(x_n) \in E \quad \forall n$.
+  По критерию Гейне: $\lim_{n \to \infty} g(f(x_n)) = g(f(x_0))$.
+  Из критерия Гейне следует непрерывность функции $g \circ f$ в точке $x_0$. $\blacksquare$
+
+### § 3. Классические теоремы
+
+- **Теорема 1 (1-я теорема Вейерштрасса).**
+  Если $f(x)$ непрерывна на $[a; b]$, то она ограничена на $[a; b]$.
+
+- **Доказательство (от противного).**
+  Предположим, что $f(x)$ не ограничена сверху на $[a, b]$, то есть $\forall M > 0 \quad \exists x \in [a; b]: \quad f(x) > M$.
+
+  Разделим отрезок $[a, b]$, обозначим через $[a_1, b_1]$ ту из половин, на которой $f(x)$ не ограничена сверху (если не ограничена на обеих половинах, выбираем любую из них). Для $M = 1 \quad \exists x_1 \in [a_1, b_1]: \quad f(x_1) > 1$.
+
+  Разделим $[a_1, b_1]$ пополам, обозначим через $[a_2, b_2]$ ту половину, где $f(x)$ не ограничена сверху; для $M = 2 \quad \exists x_2 \in [a_2, b_2]: \quad f(x_2) > 2$.
+
+  И так далее: получим последовательность вложенных отрезков
+  $$[a_1, b_1] \supset [a_2, b_2] \supset \dots \supset [a_n, b_n] \supset \dots$$
+  такую, что $b_n - a_n = \frac{b - a}{2^n} \to 0$ при $n \to \infty$, $f(x)$ не ограничена сверху на $[a_n, b_n] \quad \forall n$, то есть для $M = n \quad \exists x_n \in [a_n, b_n]: \quad f(x_n) > n$.
+
+  По лемме о вложенных отрезках, $\exists c = \lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n \in [a_n, b_n] \quad \forall n$.
+
+  Так как $a_n \le x_n \le b_n \quad \forall n$, то $\lim_{n \to \infty} x_n = c$.
+
+  Так как $f(x)$ непрерывна в точке $c \in [a, b]$, то $\lim_{n \to \infty} f(x_n) = f(c)$. С другой стороны, $f(x_n) > n \quad \forall n$, и $\lim_{n \to \infty} f(x_n) = +\infty$ — противоречие. Значит, $f(x)$ ограничена сверху на $[a; b]$.
+
+  Аналогично устанавливается ограниченность снизу. $\blacksquare$
+
+- **Замечание.** Для незамкнутых промежутков $(a; b)$, $[a, b)$, $(a; b]$ утверждение неверно. Например, $f(x) = \frac{1}{x}$ непрерывна на $(0; 1]$, но не ограничена на нём.
+
+- **Теорема 2 (2-я теорема Вейерштрасса).**
+  Если $f(x)$ непрерывна на $[a, b]$, то она достигает на $[a, b]$ наибольшего и наименьшего значений, то есть $\exists x_1, x_2 \in [a; b]$:
+  $$f(x_1) = m = \inf_{[a; b]} f(x), \qquad f(x_2) = M = \sup_{[a; b]} f(x).$$
+
+- **Доказательство (от противного).**
+  Предположим, что $\forall x \in [a, b] \quad f(x) < M = \sup_{[a, b]} f(x)$. Тогда $\underbrace{M - f(x)}_{\text{непрерывная функция}} > 0 \quad \forall x \in [a, b]$, и функция $g(x) = \frac{1}{M - f(x)}$ непрерывна на $[a, b]$.
+
+  По 1-й теореме Вейерштрасса, $\exists C > 0: \quad \forall x \in [a; b] \quad g(x) = \frac{1}{M - f(x)} \le C$.
+
+  Так как $M - f(x) > 0 \quad \forall x \in [a, b]$, то $1 \le (M - f(x)) \cdot C$,
+  $$M - f(x) \ge \frac{1}{C} \quad \forall x \in [a; b].$$

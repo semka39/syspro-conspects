@@ -3858,3 +3858,1126 @@ $$ \lim_{x \to \pm\infty} \left( 1 + \frac{1}{x} \right)^x = e $$
 
   Так как $M - f(x) > 0 \quad \forall x \in [a, b]$, то $1 \le (M - f(x)) \cdot C$,
   $$M - f(x) \ge \frac{1}{C} \quad \forall x \in [a; b].$$
+
+- $f(x) \le M - \frac{1}{C} \quad \forall x \in [a; b]$, то есть число $M - \frac{1}{C} < M$ является верхней гранью множества значений функции $f(x)$ на $[a; b]$, что противоречит определению точной верхней грани $M = \sup_{[a; b]} f(x)$.
+- Значит, $\exists x_2 \in [a; b]: \quad f(x_2) = M$.
+- Аналогично доказывается существование точки $x_1 \in [a; b]$, в которой $f(x_1) = m = \inf_{[a; b]} f(x)$. $\blacksquare$
+
+- **Теорема 3 (1-я теорема Больцано — Коши — о нуле непрерывной функции).**
+* Если $f(x)$ непрерывна на $[a, b]$ и $f(a) \cdot f(b) < 0$, то $\exists c \in (a, b): \quad f(c) = 0$.
+
+* **Доказательство.** Пусть $f(a) < 0$, $f(b) > 0$ (наоборот — аналогично).
+
+* Разделим отрезок $[a, b]$ пополам, пусть $p = \frac{a + b}{2}$ — середина. Если $f(p) = 0$, то $c = p$, и утверждение верно.
+
+* Если $f(p) > 0$, то полагаем $a_1 = a, \; b_1 = p$.
+
+* Если $f(p) < 0$, то полагаем $a_1 = p, \; b_1 = b$. Тогда по-прежнему $f(a_1) < 0, \; f(b_1) > 0$.
+
+* Делим $[a_1, b_1]$ пополам, $p_1$ — середина. Если $f(p_1) = 0$, то $c = p_1$.
+
+* Если $f(p_1) > 0$, то $a_2 = a_1, \; b_2 = p_1$.
+
+* Если $f(p_1) < 0$, то $a_2 = p_1, \; b_2 = b_1$. Тогда $f(a_2) < 0, \; f(b_2) > 0$ и так далее.
+
+* На $n$-м шаге: $p_{n-1}$ — середина $[a_{n-1}; b_{n-1}]$. Если $f(p_{n-1}) = 0$, то $c = p_{n-1}$.
+
+* Если $f(p_{n-1}) > 0$, то $a_n = a_{n-1}, \; b_n = p_{n-1}$.
+
+* Если $f(p_{n-1}) < 0$, то $a_n = p_{n-1}, \; b_n = b_{n-1}$. Тогда $f(a_n) < 0, \; f(b_n) > 0$.
+
+* На каждом шаге выбирается та половина отрезка, на концах которой функция принимает значения разных знаков.
+
+* Если $\exists n: \quad f(p_n) = 0$, то $c = p_n$. Если $\forall n \quad f(p_n) \ne 0$, то получим последовательность вложенных отрезков
+  
+
+  $$
+  [a_1, b_1] \supset [a_2, b_2] \supset \dots \supset [a_n, b_n] \supset \dots,
+  $$
+
+  
+  длины которых $b_n - a_n = \frac{b - a}{2^n} \to 0$ при $n \to \infty$, причём $f(a_n) < 0, \; f(b_n) > 0 \quad \forall n$.
+
+* По лемме о вложенных отрезках, существует точка
+  
+
+  $$
+  c = \lim_{n \to \infty} a_n = \lim_{n \to \infty} b_n.
+  $$
+
+* Так как $f(x)$ непрерывна в точке $c \in [a, b]$, то по свойству о предельном переходе в неравенствах
+  
+
+  $$
+  \lim_{n \to \infty} f(a_n) = f(c) \le 0 \quad \text{и} \quad \lim_{n \to \infty} f(b_n) = f(c) \ge 0.
+  $$
+
+  
+  Значит, $f(c) = 0$. $\blacksquare$
+
+* **Теорема 4 (2-я теорема Больцано — Коши — о промежуточных значениях).**
+
+* Пусть $f(x)$ непрерывна на $[a, b]$, $f(a) = A$, $f(b) = B$. Тогда $\forall \alpha \in [A, B]$ (если $A \le B$) (или $[B, A]$, если $B \le A$) $\exists c \in [a, b]: \quad f(c) = \alpha$.
+
+* **Доказательство.** Если $\alpha = A$, то $c = a$. Если $\alpha = B$, то $c = b$. Пусть $A < B$, и $A < \alpha < B$ (для $B < A$ — аналогично).
+
+* Рассмотрим функцию $g(x) = f(x) - \alpha$, непрерывную на $[a, b]$, при этом
+  
+
+  $$
+  g(a) = f(a) - \alpha = A - \alpha < 0, \qquad g(b) = f(b) - \alpha = B - \alpha > 0.
+  $$
+
+* По 1-й теореме Больцано — Коши, $\exists c \in (a; b): \quad g(c) = f(c) - \alpha = 0$, то есть $f(c) = \alpha$. $\blacksquare$
+
+* **Следствие 1.** Пусть $f(x)$ непрерывна на $[a, b]$, $m = \min_{[a, b]} f(x)$, $M = \max_{[a, b]} f(x)$. Тогда:
+
+  * **1)** $\forall \alpha \in [m, M] \quad \exists c \in [a, b]: \quad f(c) = \alpha$;
+
+  * **2)** Множество значений $f(x)$ на $[a, b]$ есть отрезок:
+    
+
+    $$
+    f([a; b]) = [m; M].
+    $$
+
+* **Доказательство.**
+
+  * **1)** По 2-й теореме Вейерштрасса, $\exists x_1, x_2 \in [a, b]$:
+    
+
+    $$
+    f(x_1) = m = \min_{[a, b]} f(x), \qquad f(x_2) = M = \max_{[a, b]} f(x).
+    $$
+
+    
+    Пусть $\alpha \in [m, M]$. Если $m = M$, то $f(x) \equiv \text{const}$, и $c \in [a, b]$ — любая точка. Если $m < M$, то $x_1 \ne x_2$, и по предыдущей теореме $\exists c \in [x_1, x_2]$ (или $[x_2, x_1]$): $f(c) = \alpha$.
+
+  * **2)** Если $x \in [a, b]$, то $f(x) \in [m, M] \Rightarrow f([a, b]) \subset [m, M]$.
+    Если $y \in [m, M]$, то по доказанному выше $\exists x \in [a, b]: \quad f(x) = y$, то есть $[m, M] \subset f([a, b])$. $\blacksquare$
+
+* **Доказательство.** Пусть $f(x) \nearrow$ на $\langle a, b \rangle$ (для убывающей — аналогично). Тогда по теореме о пределе монотонной функции, существуют
+  
+
+  $$
+  \lim_{x \to a + 0} f(x) = \inf_{\langle a, b \rangle} f(x), \qquad \lim_{x \to b - 0} f(x) = \sup_{\langle a, b \rangle} f(x).
+  $$
+
+* Для $x_0 \in (a, b)$ рассмотрим $[x_0 - \delta; x_0 + \delta] \subset (a, b)$.
+
+* Так как $f(x) \nearrow$ на $[x_0 - \delta; x_0 + \delta]$, то $\forall x \in [x_0 - \delta; x_0) \quad f(x) \le f(x_0 + \delta)$ и $\forall x \in (x_0; x_0 + \delta] \quad f(x) \ge f(x_0 - \delta)$. По теореме о пределе монотонной функции, существуют конечные
+  
+
+  $$
+  \lim_{x \to x_0 - 0} f(x) = \sup_{(x_0 - \delta; x_0)} f(x) \quad \text{и} \quad \lim_{x \to x_0 + 0} f(x) = \inf_{(x_0; x_0 + \delta)} f(x).
+  $$
+
+* Заметим, что
+  
+
+  $$
+  \lim_{x \to x_0 - 0} f(x) = f(x_0 - 0) \le \lim_{x \to x_0 + 0} f(x) = f(x_0 + 0).
+  $$
+
+* Предположим, что это не так, и $\underbrace{f(x_0 + 0)}_{A} < \underbrace{f(x_0 - 0)}_{B}$. Возьмём $\varepsilon = \frac{B - A}{2} > 0$, тогда $\exists \delta > 0$:
+  
+
+  $$
+  \forall x \in (x_0 - \delta; x_0) \quad \vert{}f(x) - B\vert{} < \varepsilon, \; f(x) > B - \varepsilon;
+  $$
+
+  $$
+  \forall x \in (x_0; x_0 + \delta) \quad \vert{}f(x) - A\vert{} < \varepsilon, \; f(x) < A + \varepsilon.
+  $$
+
+* Выберем $x_1 \in (x_0 - \delta, x_0)$, $x_2 \in (x_0, x_0 + \delta)$, тогда $x_1 < x_2$,
+  
+
+  $$
+  f(x_2) < A + \varepsilon = B - \varepsilon < f(x_1)
+  $$
+
+  
+  — противоречие с тем, что $f(x) \nearrow$.
+
+* Значит, $f(x_0 - 0) \le f(x_0 + 0)$. $\blacksquare$
+
+* **Следствие.** Монотонная на $\langle a, b \rangle$ функция $f(x)$ может иметь на $(a; b)$ разрывы только 1-го рода, причём количество таких точек разрыва не более, чем счётно.
+
+* **Доказательство.** Каждой точке разрыва $x_0 \in (a, b)$ 1-го рода, $f(x_0 - 0) < f(x_0 + 0)$, сопоставим рациональное число $\alpha(x_0) \in (f(x_0 - 0); f(x_0 + 0))$. Тогда множество точек разрыва равномощно подмножеству множества $\mathbb{Q}$, а значит, оно не более чем счётно. $\blacksquare$
+
+* **Теорема 2 (признак Больцано строгой монотонности).**
+
+* Функция $f: I \to \mathbb{R}$, непрерывная и инъективная на промежутке $I = \langle a, b \rangle \subset \mathbb{R}$ ($-\infty \le a < b \le +\infty$), строго монотонна на $I$.
+
+* **Доказательство.** Пусть $f$ непрерывна и инъективна на $I = \langle a, b \rangle$, тогда $\exists x, y \in \langle a, b \rangle: \quad x < y$, и $f(x) \ne f(y)$.
+
+* Пусть $f(x) < f(y)$, докажем, что $f(x)$ строго $\nearrow$ на $I$ (для убывающей — аналогично).
+
+  * **Шаг 1.** Пусть $z \in I$ — такова, что $x < y < z$. Докажем, что $f(y) < f(z)$.
+    Пусть это не так, и $f(y) > f(z)$. Обозначим $\min(f(x), f(z)) = m$, $f(y) = M$.
+    Применим теорему Больцано — Коши к $[x, y]$ и $[y, z]$. Пусть $\alpha \in (m, M)$. Тогда $\exists t_1 \in [x, y], \; t_2 \in [y, z]: \quad f(t_1) = f(t_2) = \alpha$ — противоречие инъективности.
+    Таким образом, $\forall z \in I$, если $x < y < z$, то $f(x) < f(y) < f(z)$.
+    Аналогично: $\forall z \in I$, если $z < x < y$, то $f(z) < f(x) < f(y)$.
+    Пусть $x < z < y$. Если $f(x) < f(z)$, то $f(z) < f(y)$ по выше доказанному.
+    Если $f(x) > f(z)$, то $-f(x) < -f(z)$, и $-f(z) < -f(y)$ по выше доказанному.
+    Тогда $-f(x) < -f(y)$, и $f(x) > f(y)$ — противоречие.
+    Мы доказали, что если $x < z < y$, то $f(x) < f(z) < f(y)$.
+
+  * **Шаг 2.** Пусть $z, u \in I$ — две произвольные точки, такие, что $z < u$.
+    Существует $\frac{4!}{2} = 12$ случаев расположения точек $x, y, z, u$.
+    Пусть $x < z < y$, тогда $f(x) < f(z) < f(y)$.
+    Если $z < y < u$, то $f(z) < f(y) < f(u)$, то есть $f(z) < f(u)$.
+    Аналогично рассматриваются остальные варианты расположения точек $z$ и $u$.
+    Таким образом, из $z < u \Rightarrow f(z) < f(u)$. $\blacksquare$
+
+* **Замечание.** Можно обобщить определение непрерывной функции в виде $\lim_{x \to x_0} f(x) = f(x_0)$ и для случая функции $f: D \to \overline{\mathbb{R}}$ (когда $x_0 = \pm\infty$ или $f(x_0) = \pm\infty$).
+
+* Некоторые из теорем о непрерывных функциях переносятся на такие случаи.
+
+* **Пример.**
+  
+
+  $$
+  f(x) = \begin{cases} +\infty, & x = 0 \\ \frac{1}{x^2}, & x \in \mathbb{R}, \ x \ne 0 \\ 0, & x = \pm\infty \end{cases}
+  $$
+
+  
+  непрерывна в обобщённом смысле при $x = 0$: $\lim_{x \to 0} f(x) = +\infty = f(0)$, и при $x = \pm\infty$: $\lim_{x \to \pm\infty} f(x) = 0 = f(\pm\infty)$.
+
+* **Теорема (о существовании непрерывной обратной функции).**
+
+* Пусть $f: I \to \mathbb{R}$ — непрерывная строго монотонно возрастающая \[убывающая\] функция на промежутке $I = \langle a, b \rangle \subset \mathbb{R}$ ($-\infty \le a < b \le +\infty$), то:
+
+  * **1)** множество значений $f(I)$ функции является промежутком того же типа, что и $I$,
+    
+
+    $$
+    f(I) = \langle \inf f(I), \sup f(I) \rangle;
+    $$
+
+  * **2)** функция $f: I \to f(I)$ обратима;
+
+  * **3)** обратная функция $g: f(I) \to I$ непрерывна и строго возрастающая \[убывающая\] на промежутке $f(I)$.
+
+* **Лемма.** Множество $X \subset \overline{\mathbb{R}}$ — промежуток $\Leftrightarrow$ из $a, b \in X$ ($a < b$) $\Rightarrow [a, b] \subset X$.
+
+* В этом случае $X = \langle \inf X; \sup X \rangle$, и $X$ замкнут слева (справа) $\Leftrightarrow \inf X \in X$ ($\sup X \in X$). Доказательство очевидно. $\blacksquare$
+
+* **Доказательство теоремы (для строго возрастающей функции** $f$**).**
+
+  * **1)** $f(\langle a, b \rangle) = \langle m, M \rangle$ — промежуток, $m = \inf_{\langle a, b \rangle} f(x)$, $M = \sup_{\langle a, b \rangle} f(x)$ — это следствие из теорем Вейерштрасса и Больцано — Коши.
+    $I = \langle a, b \rangle$, $X = \langle m, M \rangle = f(I)$.
+    Докажем, что $M \in X \Leftrightarrow b \in I$.
+    Так как $f(x)$ строго $\nearrow$ на $I$, то $b =$ наибольший элемент промежутка $I \Leftrightarrow f(b) =$ наибольший элемент множества $X$. То есть $b = \sup I \in I \Leftrightarrow f(b) = \sup X \in X$.
+    Для наименьшего элемента — аналогично.
+
+  * **2)** Так как отображение $f: I \to f(I) = X$ инъективно и сюръективно, то $f$ обратима.
+
+  * **3)** Рассмотрим обратное отображение $g: X = f(I) \to I$.
+    Функция $g(y)$ строго $\nearrow$ на $X$.
+    Пусть $y_1, y_2 \in X$, и $y_1 < y_2$. Значит, $\exists x_1, x_2 \in I: \quad f(x_1) = y_1 < f(x_2) = y_2$.
+    Тогда $x_1 < x_2$, так как $f(x)$ строго $\nearrow$ на $I$.
+    То есть $x_1 = g(y_1) < x_2 = g(y_2)$.
+    Докажем, что $g(y)$ непрерывна в каждой точке $p \in X$:
+    
+
+    $$
+    \forall \varepsilon > 0 \quad \exists \delta > 0: \quad \forall y \in U_\delta(p) \cap X \quad g(y) \in U_\varepsilon(q), \quad \text{где } q = g(p) \; (p = f(q)),
+    $$
+
+    
+    или $g(U_\delta(p) \cap X) \subset U_\varepsilon(q)$.
+    Пусть $q$ — внутренняя точка промежутка $I$.
+    Тогда $U_\varepsilon(q) = (q - \varepsilon; q + \varepsilon) \subset I$, $\varepsilon > 0$.
+    По доказанному в п. 1): образ $f(U_\varepsilon(q))$ является интервалом $\subset X$, следовательно, он содержит некоторую окрестность $U_\delta(p)$ точки $p$, то есть $U_\delta(p) \subset f(U_\varepsilon(q))$.
+    Тогда $g(U_\delta(p) \cap X) \subset g(f(U_\varepsilon(q))) = U_\varepsilon(q)$.
+
+### §5. Равномерная непрерывность функций
+
+* **Определение.** Функция $f: D \to \mathbb{R}$ называется **равномерно непрерывной** на множестве $D$, если
+  
+
+  $$
+  \forall \varepsilon > 0 \quad \exists \delta > 0: \quad \forall x_1, x_2 \in D \text{ из } |x_1 - x_2| < \delta \Rightarrow |f(x_1) - f(x_2)| < \varepsilon.
+  $$
+
+  
+  (отличие от «обычной» непрерывности — $\delta$ одно и то же для всех $x_1, x_2 \in D$).
+
+* **Примеры:**
+
+  * **1)** $y = \sin x$ равномерно непрерывна на $\mathbb{R}$:
+    
+
+    $$
+    \forall \varepsilon > 0 \quad \exists \delta > 0: \quad \forall x_1, x_2 \in \mathbb{R} \text{ из } |x_1 - x_2| < \delta \Rightarrow |\sin x_1 - \sin x_2| < \varepsilon.
+    $$
+
+    $$
+    |\sin x_1 - \sin x_2| = 2 \underbrace{\left|\sin \frac{x_1 - x_2}{2}\right|}_{\le \frac{|x_1 - x_2|}{2}} \underbrace{\left|\cos \frac{x_1 + x_2}{2}\right|}_{\le 1} \le 2 \frac{|x_1 - x_2|}{2} < \varepsilon, \quad \text{если } |x_1 - x_2| < \delta = \varepsilon.
+    $$
+
+  * **2)** $y = \frac{1}{x}$ неравномерно непрерывна на $(0, 1]$:
+    
+
+    $$
+    \exists \varepsilon > 0: \quad \forall \delta > 0 \quad \exists x_1, x_2 \in (0, 1]: \quad |x_1 - x_2| < \delta, \text{ но } \left|\frac{1}{x_1} - \frac{1}{x_2}\right| \ge \varepsilon.
+    $$
+
+    
+    Возьмём $x_1 = \frac{1}{n}$, $x_2 = \frac{1}{n+1}$, где $\frac{1}{n} < \delta$, тогда
+    
+
+    $$
+    |x_2 - x_1| = \left|\frac{1}{n+1} - \frac{1}{n}\right| = \frac{1}{n(n+1)} < \frac{1}{n} < \delta \quad \left(n > \frac{1}{\delta}, \text{ например } n = \left[\frac{1}{\delta}\right] + 1\right),
+    $$
+
+    
+    при этом $\left|\frac{1}{x_1} - \frac{1}{x_2}\right| = |n - (n+1)| = 1 \ge \varepsilon$, если взять $\varepsilon = 1$.
+
+  * **Замечание.** Но $y = \frac{1}{x}$ равномерно непрерывна на любом $[a; 1]$, $0 < a < 1$.
+
+  * **3)** $y = \sin \frac{1}{x}$ неравномерно непрерывна на $(0, 1]$:
+    
+
+    $$
+    \exists \varepsilon > 0: \quad \forall \delta > 0 \quad \exists x_1, x_2 \in (0, 1]: \quad |x_1 - x_2| < \delta, \text{ но } \left|\sin \frac{1}{x_1} - \sin \frac{1}{x_2}\right| \ge \varepsilon.
+    $$
+
+    
+    Надо: $\sin \frac{1}{x_1} = 1$, $\frac{1}{x_1} = \frac{\pi}{2} + 2\pi n$, $x_1 = \frac{1}{\frac{\pi}{2} + 2\pi n} \in (0, 1]$;
+    $\sin \frac{1}{x_2} = 0$, $\frac{1}{x_2} = 2\pi n$, $x_2 = \frac{1}{2\pi n} \in (0, 1]$.
+    
+
+    $$
+    |x_1 - x_2| = \left|\frac{1}{\frac{\pi}{2} + 2\pi n} - \frac{1}{2\pi n}\right| = \left|\frac{2\pi n - \frac{\pi}{2} - 2\pi n}{\left(\frac{\pi}{2} + 2\pi n\right) \cdot 2\pi n}\right| = \frac{\frac{\pi}{2}}{\left(\frac{\pi}{2} + 2\pi n\right) \cdot 2\pi n} < \frac{1}{4\pi n^2} < \delta,
+    $$
+
+    
+    если $4\pi n^2 > \frac{1}{\delta}$, $n > \sqrt{\frac{1}{4\pi \delta}}$, $n = \left[\frac{1}{\sqrt{4\pi \delta}}\right] + 1$.
+    При этом $\left|\sin \frac{1}{x_1} - \sin \frac{1}{x_2}\right| = |1 - 0| = 1 \ge \varepsilon$, если взять $\varepsilon = 1$.
+
+* **Следствия:**
+
+  * **1)** Из равномерной непрерывности функции на $D$ следует её непрерывность на $D$.
+
+  * **2)** Обратное, вообще говоря, не верно (не следует равномерная непрерывность).
+
+* **Теорема (Кантора о равномерной непрерывности).**
+
+* Если $f(x)$ непрерывна на $[a, b]$, то $f(x)$ равномерно непрерывна на $[a, b]$.
+
+* **Доказательство.** Пусть $f(x)$ непрерывна в каждой точке $x \in [a, b]$, то есть для произвольного $\varepsilon > 0$
+  
+
+  $$
+  \forall x \in [a, b] \quad \exists \delta(x) > 0: \quad \forall x' \in [a, b] \text{ из } |x' - x| < \delta(x) \Rightarrow |f(x') - f(x)| < \frac{\varepsilon}{2}.
+  $$
+
+* Рассмотрим покрытие отрезка $[a; b]$ интервалами $\left(x - \frac{\delta(x)}{2}; x + \frac{\delta(x)}{2}\right)$, $x \in [a, b]$:
+  
+
+  $$
+  [a, b] \subset \bigcup_{x \in [a, b]} \left(x - \frac{\delta(x)}{2}; x + \frac{\delta(x)}{2}\right).
+  $$
+
+* По лемме о конечном покрытии, существует конечное число точек $x_1, x_2, \dots, x_m \in [a, b]$:
+  
+
+  $$
+  [a, b] \subset \bigcup_{i=1}^m \left(x_i - \frac{\delta(x_i)}{2}; x_i + \frac{\delta(x_i)}{2}\right), \quad \text{обозначим } \delta = \min_{i=1,\dots,m} \frac{\delta(x_i)}{2} > 0.
+  $$
+
+* Пусть $x', x'' \in [a, b]$ — произвольные точки такие, что $|x' - x''| < \delta$.
+
+* Тогда $\exists x_j, \ j = 1, \dots, m: \quad x' \in \left(x_j - \frac{\delta(x_j)}{2}; x_j + \frac{\delta(x_j)}{2}\right)$, то есть $|x' - x_j| < \frac{\delta(x_j)}{2} < \delta(x_j)$. Следовательно, $|f(x') - f(x_j)| < \frac{\varepsilon}{2}$.
+
+* Так как
+  
+
+  $$
+  |x'' - x_j| = |x'' - x' + x' - x_j| \le |x'' - x'| + |x' - x_j| < \delta + \frac{\delta(x_j)}{2} \le \frac{\delta(x_j)}{2} + \frac{\delta(x_j)}{2} = \delta(x_j),
+  $$
+
+  
+  следовательно, $|f(x'') - f(x_j)| < \frac{\varepsilon}{2}$.
+
+* Следовательно,
+  
+
+  $$
+  |f(x') - f(x'')| = |f(x') - f(x_j) + f(x_j) - f(x'')| \le |f(x') - f(x_j)| + |f(x_j) - f(x'')| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+  $$
+
+* Значит, $f(x)$ равномерно непрерывна на $[a, b]$. $\blacksquare$
+
+* **Определение.** Пусть $f: D \to \mathbb{R}$ — функция.
+  Функция $\omega: [0; h) \to \mathbb{R}$, $0 < h \le +\infty$, называется **модулем непрерывности** функции $f$ на множестве $D$, если:
+
+  * **1)** $\omega(t) \ge 0$ и $\omega(t) \nearrow$ на $[0; h)$;
+
+  * **2)** $\lim_{t \to +0} \omega(t) = 0$;
+
+  * **3)** $\forall x_1, x_2 \in D$ таких, что $\vert{}x_1 - x_2\vert{} < h$, верно
+    
+
+    $$
+    |f(x_1) - f(x_2)| \le \omega(|x_1 - x_2|).
+    $$
+
+* **Теорема (о модуле непрерывности).**
+
+* $f: D \to \mathbb{R}$ равномерно непрерывна на $D \Leftrightarrow$ она имеет на $D$ модуль непрерывности.
+
+* **Доказательство.**
+
+  * $\Leftarrow$ Пусть существует $\omega(t)$, удовлетворяющая условиям (1)–(3). Пусть $\varepsilon > 0$ — произвольное.
+    Так как $\omega(t) \to 0$ при $t \to +0$, то $\exists \delta > 0: \quad \forall t \in (0; \delta) \quad 0 \le \omega(t) < \varepsilon$.
+    Тогда $\forall x_1, x_2 \in D$ из $|x_1 - x_2| < \delta \Rightarrow |f(x_1) - f(x_2)| \le \omega(\underbrace{|x_1 - x_2|}_{t}) < \varepsilon$.
+
+  * $\Rightarrow$ Пусть $f$ равномерно непрерывна на $D$. Рассмотрим функцию
+    
+
+    $$
+    \omega(t) = \sup_{\substack{x_1, x_2 \in D \\ |x_1 - x_2| \le t}} |f(x_1) - f(x_2)|.
+    $$
+
+    
+    Следовательно, $\omega(t) < +\infty$ при $t \in (0; h)$, где $h = \delta(1)$.
+    Так как $\omega(t) \nearrow$, то $\forall t \in (0, \delta(\varepsilon)] \quad 0 \le \omega(t) \le \omega(\delta(\varepsilon)) < \varepsilon$.
+    То есть $\lim_{t \to +0} \omega(t) = 0$. $\blacksquare$
+
+* **Примеры:**
+
+  * **1)** $f(x)$ удовлетворяет условию Липшица на $D$:
+    
+
+    $$
+    \forall x_1, x_2 \in D \quad |f(x_2) - f(x_1)| \le C \cdot |x_2 - x_1|, \quad C > 0
+    $$
+
+    $$
+    \omega(t) = C t
+    $$
+
+  * **2)** условие Гёльдера:
+    
+
+    $$
+    \forall x_1, x_2 \in D \quad |f(x_2) - f(x_1)| \le C \cdot |x_2 - x_1|^\alpha, \quad C > 0, \quad \alpha \in (0; 1]
+    $$
+
+    $$
+    \omega(t) = C \cdot t^\alpha
+    $$
+
+## Глава VI. Дифференциальное исчисление функций одной переменной
+
+### §1. Дифференцируемые функции
+
+#### п. 1. Производная, дифференцируемость, дифференциал
+
+* **Определение.** Пусть функция $y = f(x)$ определена в некоторой окрестности точки $x_0 \in \mathbb{R}$. **Производной** функции $f(x)$ в точке $x_0$ называется предел
+  
+
+  $$
+  f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to 0} \frac{\overbrace{f(x_0 + h) - f(x_0)}^{\Delta y \text{ — приращение функции в точке } x_0}}{\underbrace{h}_{\Delta x \text{ — приращение аргумента}}} = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \frac{dy}{dx}(x_0).
+  $$
+
+* Возможен случай, когда $f'(x_0) = +\infty$ или $-\infty$.
+  В дальнейшем по умолчанию будем рассматривать именно случай существования конечной $f'(x_0)$.
+
+* **Правая производная:**
+  
+
+  $$
+  f'_+(x_0) = \lim_{x \to x_0 + 0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to +0} \frac{f(x_0 + h) - f(x_0)}{h}
+  $$
+
+* **Левая производная:**
+  
+
+  $$
+  f'_-(x_0) = \lim_{x \to x_0 - 0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{h \to -0} \frac{f(x_0 + h) - f(x_0)}{h}
+  $$
+
+* **Геометрический смысл.** Уравнение секущей $M_0 M$, $M_0(x_0; f(x_0))$, $M(x_0 + h; f(x_0 + h))$:
+  
+
+  $$
+  y - f(x_0) = k(x - x_0),
+  $$
+
+  
+  подставим точку $M$:
+  
+
+  $$
+  f(x_0 + h) - f(x_0) = k \cdot h, \qquad k(h) = \frac{f(x_0 + h) - f(x_0)}{h}
+  $$
+
+  $$
+  y - f(x_0) = \underbrace{\left(\frac{f(x_0 + h) - f(x_0)}{h}\right)}_{k(h)} (x - x_0), \qquad k(h) = \operatorname{tg} \alpha(h),
+  $$
+
+  
+  $\alpha$ — угол между $M_0 M$ и положительной полуосью $Ox$.
+
+* Если существует $f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = \lim_{h \to 0} k(h) = k \in \mathbb{R}$, то существует предельное положение секущих $M_0 M$ при $M \to M_0$, которое будем называть **касательной** к графику $f(x)$ в точке $x_0$ (или в точке $M_0$).
+  Её уравнение:
+  
+
+  $$
+  y - f(x_0) = f'(x_0) \cdot (x - x_0), \qquad f'(x_0) = k = \operatorname{tg} \alpha,
+  $$
+
+  
+  $\alpha$ — угол между касательной и положительной полуосью $Ox$.
+
+* Верно и обратное: если в точке $x_0$ к графику $f(x)$ существует касательная (не $\parallel$ оси $Oy$), то существует $f'(x_0)$.
+
+* **Примеры:**
+
+  * **1)** $f(x) \equiv C \in \mathbb{R}$,
+    
+
+    $$
+    f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{x \to x_0} \frac{C - C}{x - x_0} = 0, \qquad C' = 0
+    $$
+
+  * **2)** $f(x) = x$,
+    
+
+    $$
+    f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{x \to x_0} \frac{x - x_0}{x - x_0} = 1, \qquad x' = 1
+    $$
+
+  * **3)** $f(x) = x^2$,
+    
+
+    $$
+    f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0} = \lim_{x \to x_0} \frac{x^2 - x_0^2}{x - x_0} = \lim_{x \to x_0} \frac{(x - x_0)(x + x_0)}{x - x_0} = 2x_0, \qquad (x^2)' = 2x
+    $$
+
+* **Определение.** Функция $f(x)$ называется **дифференцируемой** в точке $x_0$, если $\exists A \in \mathbb{R}$ ($A$ зависит от $x_0$), приращение $f(x)$ в точке $x_0$ представляется в виде
+  
+
+  $$
+  f(x_0 + h) - f(x_0) = A \cdot h + \underbrace{\alpha(h) \cdot h}_{o(h)}, \quad \text{где } \lim_{h \to 0} \alpha(h) = 0.
+  $$
+
+* **Дифференциалом** функции $f(x)$ в точке $x_0$ называется линейная функция от $h$:
+  
+
+  $$
+  df(x_0)\langle h \rangle = A \cdot h, \quad \text{где } A \text{ — из определения дифференцируемости.}
+  $$
+
+* **Теорема.** Функция $f(x)$ дифференцируема в точке $x_0 \Leftrightarrow$ существует конечная $f'(x_0) = A$.
+
+* **Доказательство.**
+
+  * $\Rightarrow$ Пусть $f(x_0 + h) - f(x_0) = A \cdot h + \alpha(h) \cdot h$, где $\alpha(h) \to 0$ при $h \to 0$. Тогда
+    
+
+    $$
+    \frac{f(x_0 + h) - f(x_0)}{h} = A + \alpha(h).
+    $$
+
+    
+    Следовательно, существует $f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} = A$.
+
+  * $\Leftarrow$ Пусть существует $f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h} \in \mathbb{R}$. Тогда
+    
+
+    $$
+    \frac{f(x_0 + h) - f(x_0)}{h} = f'(x_0) + \alpha(h), \quad \text{где } \alpha(h) \to 0 \text{ при } h \to 0.
+    $$
+
+    
+    Следовательно,
+    
+
+    $$
+    f(x_0 + h) - f(x_0) = \underbrace{f'(x_0)}_{A} \cdot h + \alpha(h) \cdot h,
+    $$
+
+    
+    то есть $f(x)$ дифференцируема в точке $x_0$. $\blacksquare$
+
+* **Следствие.** Дифференциал функции $f(x)$ в точке $x_0$ (линейное отображение $L\langle h \rangle = A h$):
+  
+
+  $$
+  df(x_0)\langle h \rangle = f'(x_0) \cdot h.
+  $$
+
+  
+  Для функции $f(x) = x$: $dx\langle h \rangle = 1 \cdot h$, поэтому можно записать
+  
+
+  $$
+  df(x) = f'(x) \, dx, \qquad df(x)\langle h \rangle = f'(x) \, \underbrace{dx\langle h \rangle}_{h}.
+  $$
+
+* **Теорема.** Если $f(x)$ дифференцируема в точке $x_0$, то $f(x)$ непрерывна в точке $x_0$.
+
+* **Доказательство.** Пусть $f(x)$ дифференцируема в точке $x_0$, то есть $f(x_0 + h) = f(x_0) + f'(x_0) h + \alpha(h) \cdot h$ ($\alpha(h) \to 0$ при $h \to 0$).
+  При $h \to 0$ существует
+  
+
+  $$
+  \lim_{h \to 0} f(x_0 + h) = \lim_{h \to 0} \left(f(x_0) + f'(x_0) \cdot h + \alpha(h) \cdot h\right) = f(x_0),
+  $$
+
+  
+  или $\lim_{x \to x_0} f(x) = f(x_0)$, то есть $f$ непрерывна в точке $x_0$. $\blacksquare$
+
+* **Замечание.** Обратное, вообще говоря, неверно. Например, $f(x) = |x|$ непрерывна $\forall x$, но не дифференцируема в точке $x_0 = 0$:
+  
+
+  $$
+  f'(0) = \lim_{x \to 0} \frac{f(x) - f(0)}{x - 0} = \lim_{x \to 0} \frac{|x|}{x} \text{ не существует}, \qquad f'_+(0) = 1, \quad f'_-(0) = -1.
+  $$
+
+  
+  $f(x) = \sqrt[3]{x}$ непрерывна, но не дифференцируема при $x = 0$:
+  
+
+  $$
+  f'(0) = \lim_{x \to 0} \frac{f(x) - f(0)}{x - 0} = \lim_{x \to 0} \frac{\sqrt[3]{x}}{x} = \lim_{x \to 0} \frac{1}{\sqrt[3]{x^2}} = +\infty \quad (\text{вертикальная касательная}).
+  $$
+
+### §2. Основные правила дифференцирования
+
+* **Теорема 1.** Пусть $f(x)$ и $g(x)$ дифференцируемы в точке $x \in \mathbb{R}$. Тогда в точке $x$ существуют производные:
+
+  * **1)** $(f \pm g)'(x) = f'(x) \pm g'(x)$;
+
+  * **2)** $(f \cdot g)'(x) = f'(x) g(x) + f(x) \cdot g'(x)$;
+
+* **Теорема 3 (производная обратной функции).**
+
+* Пусть функция $y = f(x)$ непрерывна и строго монотонна на $(a, b)$.
+
+* Если в точке $x_0 \in (a, b)$ существует конечная $f'(x_0) \ne 0$, то обратная функция $x = g(y) = f^{-1}(y)$ имеет в точке $y_0 = f(x_0)$ производную
+  
+
+  $$
+  g'(y_0) = \frac{1}{f'(x_0)}.
+  $$
+
+* **Доказательство.** По теореме о существовании непрерывной обратной функции, обратная функция $x = g(y)$ определена, непрерывна и строго монотонна на $(m, M) = f((a, b))$.
+
+* Пусть $y_0 = f(x_0)$, $x_0 \in (a, b)$. Рассмотрим
+  
+
+  $$
+  \frac{\overbrace{g(y) - g(y_0)}^{\ne 0 \text{ при } y \ne y_0, \text{ так как } g(y) \text{ строго монотонна}}}{y - y_0} \quad \text{при } y \in (m, M):
+  $$
+
+  $$
+  \frac{g(y) - g(y_0)}{y - y_0} = \frac{1}{\left(\frac{y - y_0}{g(y) - g(y_0)}\right)} = \left\{ \begin{aligned} &\text{обозначим } x = g(y) \in (a, b), \\ &\text{тогда } y = f(x), \\ &y_0 = f(x_0) \end{aligned} \right\} = \frac{1}{\left(\frac{f(x) - f(x_0)}{x - x_0}\right)}.
+  $$
+
+* Так как $g(y)$ — непрерывна, то при $y \to y_0$: $\underbrace{g(y)}_{=x} \to \underbrace{g(y_0)}_{=x_0}$, следовательно, $\frac{f(x) - f(x_0)}{x - x_0} \to f'(x_0) \ne 0$.
+
+* Следовательно, существует
+  
+
+  $$
+  g'(y_0) = \lim_{y \to y_0} \frac{g(y) - g(y_0)}{y - y_0} = \frac{1}{\lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}} = \frac{1}{f'(x_0)}. \quad \blacksquare
+  $$
+
+* **Замечание.** Строгая монотонность функции на $(a, b)$ не гарантирует того, что $f'(x) \ne 0 \quad \forall x \in (a; b)$.
+  Например, $f(x) = x^3$ строго $\nearrow$ на $\mathbb{R}$, но $f'(x) = 3x^2 = 0$ при $x = 0$ (для обратной функции $g(y) = \sqrt[3]{y}$: $g'(0) = +\infty$).
+
+* **Следствие (производная функции, заданной параметрически).**
+
+* Рассмотрим систему уравнений:
+  
+
+  $$
+  \begin{cases} x = \varphi(t) \\ y = \psi(t) \end{cases}, \quad t \in (\alpha, \beta)
+  $$
+
+  
+  Множество точек на плоскости $L = \{ (\varphi(t), \psi(t)) \in \mathbb{R}^2 \mid t \in (\alpha, \beta) \}$ будем называть **кривой (линией), заданной параметрически**.
+
+* Пусть функции $\varphi(t)$ и $\psi(t)$ дифференцируемы на $(\alpha, \beta)$, и пусть $x = \varphi(t)$ строго монотонна на $(\alpha, \beta)$. Тогда существует обратная функция $t = \tau(x)$ для $x = \varphi(t)$, непрерывная на $(a, b) = \varphi((\alpha, \beta))$.
+
+* Рассмотрим сложную функцию $y = f(x) = \psi(\tau(x))$.
+
+* По теореме о дифференцируемости сложной функции и обратной функции,
+  
+
+  $$
+  y'_x = f'(x) = \psi'(\tau(x)) \cdot \tau'(x) = \psi'(t) \cdot \frac{1}{\varphi'(t)} = \left.\frac{\psi'(t)}{\varphi'(t)}\right|_{t = \tau(x)} = \frac{y'_t}{x'_t} \qquad \left(\frac{dy}{dx} = \frac{\left(\frac{dy}{dt}\right)}{\left(\frac{dx}{dt}\right)}\right)
+  $$
+
+  
+  в каждой точке $(x, y)$, соответствующей значению параметра $t$, для которого $x' = \varphi'(t) \ne 0$.
+
+* **Пример.**
+  
+
+  $$
+  \begin{cases} x = a \cos t \\ y = b \sin t \end{cases}, \qquad \left(\frac{x}{a}\right)^2 + \left(\frac{y}{b}\right)^2 = 1 \quad (\text{эллипс}).
+  $$
+
+  $$
+  \left.y'_x\right|_{(x_0, y_0)} = \frac{y'_t}{x'_t} = \left.\frac{b \cos t}{-a \sin t}\right|_{t = t_0} = -\frac{b}{a} \operatorname{ctg} t_0, \quad \text{где } \begin{cases} x_0 = a \cos t_0 \\ y_0 = b \sin t_0 \end{cases}
+  $$
+
+### §3. Таблица производных
+
+* **1)** $C' = 0$;
+
+* **2)** $x' = 1$, $\; (x^2)' = 2x$, $\quad (x^n)' = n x^{n-1}, \quad n \in \mathbb{Z}$
+
+  * **1)** $n \in \mathbb{N}$: $f(x) = x^n$,
+    
+
+    $$
+    (x^n)' = f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} = \lim_{h \to 0} \frac{(x+h)^n - x^n}{h} = \lim_{h \to 0} \frac{x^n + C_n^1 x^{n-1} h + C_n^2 x^{n-2} h^2 + \dots + C_n^n h^n - x^n}{h} = \lim_{h \to 0} \left(n x^{n-1} + \underbrace{C_n^2 x^{n-2} h + \dots + C_n^n h^{n-1}}_{\to 0}\right) = n x^{n-1}
+    $$
+
+  * **2)** $n = -m, \ m \in \mathbb{N}$:
+    
+
+    $$
+    (x^{-m})' = \left(\frac{1}{x^m}\right)' = \frac{0 \cdot x^m - 1 \cdot m x^{m-1}}{(x^m)^2} = -m x^{-m-1}
+    $$
+
+* **3)** $(e^x)' = e^x$
+  
+
+  $$
+  f(x) = e^x, \quad (e^x)' = f'(x) = \lim_{h \to 0} \frac{e^{x+h} - e^x}{h} = \lim_{h \to 0} \frac{e^x (e^h - 1)}{h} = e^x
+  $$
+
+  $$
+  (a^x)' = a^x \ln a: \quad (a^x)' = \left(e^{x \ln a}\right)' = e^{x \ln a} \cdot (x \ln a)' = a^x \cdot \ln a
+  $$
+
+* **4)** $(\ln x)' = \frac{1}{x}$
+  
+
+  $$
+  f(x) = \ln x, \quad (\ln x)' = f'(x) = \lim_{h \to 0} \frac{\ln(x+h) - \ln x}{h} = \lim_{h \to 0} \frac{\ln \frac{x+h}{x}}{h} = \lim_{h \to 0} \frac{\ln\left(1 + \frac{h}{x}\right)}{h} = \frac{1}{x} \quad \left(\ln\left(1 + \frac{h}{x}\right) \sim \frac{h}{x} \to 0\right)
+  $$
+
+  
+  **Следствие.** $(\ln |x|)' = \frac{1}{x}$ (при $x < 0$: $(\ln(-x))' = \frac{1}{-x} \cdot (-1) = \frac{1}{x}$)
+  
+
+  $$
+  (\log_a x)' = \frac{1}{x \cdot \ln a}: \quad (\log_a x)' = \left(\frac{\ln x}{\ln a}\right)' = \frac{1}{\ln a} \cdot (\ln x)' = \frac{1}{x \ln a}
+  $$
+
+* **5)** $(x^\alpha)' = \alpha x^{\alpha - 1}, \quad \alpha \in \mathbb{R}$
+  
+
+  $$
+  (x^\alpha)' = \left(e^{\alpha \ln x}\right)' = e^{\alpha \ln x} \cdot (\alpha \ln x)' = e^{\alpha \ln x} \cdot \frac{\alpha}{x} = x^\alpha \cdot \frac{\alpha}{x} = \alpha x^{\alpha - 1}
+  $$
+
+* **6)** $(\sin x)' = \cos x$
+  
+
+  $$
+  f(x) = \sin x, \quad (\sin x)' = f'(x) = \lim_{h \to 0} \frac{\sin(x+h) - \sin x}{h} = \lim_{h \to 0} \frac{2 \sin \frac{x+h-x}{2} \cos \frac{x+h+x}{2}}{h} = \lim_{h \to 0} \left(\frac{\sin \frac{h}{2}}{\frac{h}{2}}\right) \cos\left(x + \frac{h}{2}\right) = \cos x \quad (\text{так как функция } y = \cos x \text{ непрерывна})
+  $$
+
+  $$
+  (\cos x)' = -\sin x: \quad (\cos x)' = \left(\sin\left(x + \frac{\pi}{2}\right)\right)' = \cos\left(x + \frac{\pi}{2}\right) \cdot \left(x + \frac{\pi}{2}\right)' = -\sin x
+  $$
+
+  $$
+  (\operatorname{tg} x)' = \frac{1}{\cos^2 x}: \quad (\operatorname{tg} x)' = \left(\frac{\sin x}{\cos x}\right)' = \frac{(\sin x)' \cos x - \sin x \cdot (\cos x)'}{\cos^2 x} = \frac{\cos x \cos x - \sin x (-\sin x)}{\cos^2 x} = \frac{1}{\cos^2 x} = 1 + \operatorname{tg}^2 x
+  $$
+
+  $$
+  (\operatorname{ctg} x)' = -\frac{1}{\sin^2 x} \quad (\text{упражнение})
+  $$
+
+* **7)** $(\arcsin x)' = \frac{1}{\sqrt{1 - x^2}}$
+  $y = f(x) = \arcsin x$, $-1 < x < 1$
+  $f(x)$ непрерывна, строго $\nearrow$ и дифференцируема на $(-1; 1)$
+  Обратная функция: $x = g(y) = \sin y$, $-\frac{\pi}{2} < y < \frac{\pi}{2}$
+  По теореме о производной обратной функции:
+  
+
+  $$
+  (\arcsin x)' = f'(x) = \frac{1}{g'(y)} = \frac{1}{(\sin y)'} = \frac{1}{\cos y} = \frac{1}{\oplus\sqrt{1 - \sin^2 y}} = \frac{1}{\sqrt{1 - x^2}} \quad \left(\text{так как } \cos y > 0 \text{ на } \left(-\tfrac{\pi}{2}; \tfrac{\pi}{2}\right)\right)
+  $$
+
+  $$
+  (\arccos x)' = -\frac{1}{\sqrt{1 - x^2}} \quad (\text{упражнение})
+  $$
+
+* **8)** $(\operatorname{arctg} x)' = \frac{1}{1 + x^2}$
+  $y = f(x) = \operatorname{arctg} x$, $-\infty < x < +\infty$
+  $f(x)$ непрерывна, строго $\nearrow$ и дифференцируема на $\mathbb{R}$
+  Обратная функция: $x = g(y) = \operatorname{tg} y$, $-\frac{\pi}{2} < y < \frac{\pi}{2}$
+
+* **Гиперболические функции:**
+  
+
+  $$
+  (\operatorname{th} x)' = \frac{1}{\operatorname{ch}^2 x}
+  $$
+
+  $$
+  (\operatorname{th} x)' = \left(\frac{\operatorname{sh} x}{\operatorname{ch} x}\right)' = \frac{(\operatorname{sh} x)' \operatorname{ch} x - \operatorname{sh} x \cdot (\operatorname{ch} x)'}{\operatorname{ch}^2 x} = \frac{\operatorname{ch}^2 x - \operatorname{sh}^2 x}{\operatorname{ch}^2 x} = \frac{1}{\operatorname{ch}^2 x} = 1 - \operatorname{th}^2 x
+  $$
+
+  $$
+  (\operatorname{cth} x)' = -\frac{1}{\operatorname{sh}^2 x} \quad (\text{упражнение})
+  $$
+
+### §4. Производные и дифференциалы высших порядков
+
+* **Определение.** Пусть функция $f(x)$ имеет производную $f'(x)$ на $(a; b)$.
+  **Второй производной** функции $f(x)$ в точке $x_0 \in (a; b)$ называется предел
+  
+
+  $$
+  f''(x_0) = (f')'(x_0) = \lim_{x \to x_0} \frac{f'(x) - f'(x_0)}{x - x_0} = \lim_{h \to 0} \frac{f'(x_0 + h) - f'(x_0)}{h} = \frac{d^2 f}{dx^2}(x_0).
+  $$
+
+  
+  Если существует $f''(x_0) \in \mathbb{R}$, то $f(x)$ называется **дважды дифференцируемой** в точке $x_0$.
+
+* **Определение.** Пусть функция $f(x)$ имеет на $(a; b)$ производные до порядка $(n-1)$ включительно: $f'(x), f''(x), f'''(x), \dots, f^{(n-1)}(x)$.
+  **Производной порядка** $n$ функции $f(x)$ в точке $x_0 \in (a; b)$ называется предел
+  
+
+  $$
+  f^{(n)}(x_0) = \left(f^{(n-1)}\right)'(x_0) = \lim_{x \to x_0} \frac{f^{(n-1)}(x) - f^{(n-1)}(x_0)}{x - x_0} = \lim_{h \to 0} \frac{f^{(n-1)}(x_0 + h) - f^{(n-1)}(x_0)}{h} = \frac{d^n f}{dx^n}(x_0).
+  $$
+
+  
+  Если существует $f^{(n)}(x_0) \in \mathbb{R}$, то $f(x)$ называется $n$ **раз дифференцируемой** в точке $x_0$.
+
+* Функция $f(x)$ дифференцируема $n$ раз на $\langle a, b \rangle$, если существуют $f'(x), f''(x), \dots, f^{(n)}(x) \quad \forall x \in \langle a, b \rangle$ (на концах промежутка рассматриваются левая и правая производные).
+
+* Через $D^n(\langle a, b \rangle)$ будем обозначать множество (пространство) всех функций, $n$ раз дифференцируемых на $\langle a, b \rangle$.
+
+* Функция $f(x)$ $n$ раз непрерывно дифференцируема на $\langle a, b \rangle$, если существуют $f'(x), f''(x), \dots, f^{(n)}(x)$, непрерывные на $\langle a, b \rangle$.
+
+* Множество (пространство) функций, $n$ раз непрерывно дифференцируемых на $\langle a, b \rangle$, обозначим через $C^n(\langle a, b \rangle)$.
+
+* Ясно, что
+  
+
+  $$
+  \underbrace{C(\langle a, b \rangle)}_{\substack{\text{множество} \\ \text{непрерывных} \\ \text{на } \langle a, b \rangle \\ \text{функций}}} \supset D^1(\langle a, b \rangle) \supset C^1(\langle a, b \rangle) \supset D^2(\langle a, b \rangle) \supset C^2(\langle a, b \rangle) \supset \dots \supset C^{n-1}(\langle a, b \rangle) \supset D^n(\langle a, b \rangle) \supset C^n(\langle a, b \rangle) \supset \dots
+  $$
+
+* **Пример.** $y = \frac{1}{x}$,
+  
+
+  $$
+  y' = -\frac{1}{x^2}, \quad y'' = \frac{2}{x^3}, \quad y''' = -\frac{3!}{x^4}, \quad \dots, \quad y^{(n)} = \frac{(-1)(-2)\dots(-n)}{x^{n+1}} = \frac{(-1)^n \cdot n!}{x^{n+1}} \qquad \left(f^{(0)}(x) \equiv f(x)\right)
+  $$
+
+* **Теорема (формула Лейбница).**
+
+* Пусть $u(x), v(x)$ дифференцируемы $n$ раз в точке $x$. Тогда в этой точке
+  
+
+  $$
+  (uv)^{(n)} = \sum_{k=0}^n C_n^k u^{(n-k)} \cdot v^{(k)}.
+  $$
+
+* **Доказательство по индукции.**
+
+  * $n = 1$: $(uv)' = C_1^0 u' \cdot v^{(0)} + C_1^1 u^{(0)} v' = u'v + uv'$ — верно.
+
+  * Пусть верно для $n$: $(uv)^{(n)} = \sum_{k=0}^n C_n^k u^{(n-k)} v^{(k)}$, тогда для $n+1$:
+    
+
+    $$
+    (uv)^{(n+1)} = \sum_{k=0}^n C_n^k \left(u^{(n-k)} v^{(k)}\right)' = \sum_{k=0}^n C_n^k \left(u^{(n-k+1)} v^{(k)} + u^{(n-k)} v^{(k+1)}\right) =
+    $$
+
+    $$
+    = \sum_{k=0}^n C_n^k u^{(n+1-k)} v^{(k)} + \sum_{k=0}^n C_n^k u^{(n-k)} v^{(k+1)} =
+    $$
+
+    
+    *(замена* $k + 1 = m$*,* $1 \le m \le n + 1$*,* $k = m - 1$*; вместо* $m$ *пишем* $k$*)*
+    
+
+    $$
+    = \sum_{k=0}^n C_n^k u^{(n+1-k)} v^{(k)} + \sum_{k=1}^{n+1} C_n^{k-1} u^{(n+1-k)} v^{(k)} =
+    $$
+
+    $$
+    = \underbrace{C_n^0}_{1} u^{(n+1)} v^{(0)} \; (k=0 \text{ в 1-й сумме}) + \sum_{k=1}^n \underbrace{(C_n^k + C_n^{k-1})}_{C_{n+1}^k} u^{(n+1-k)} v^{(k)} + \underbrace{C_n^n}_{1} u^{(0)} v^{(n+1)} \; (k=n+1 \text{ во 2-й сумме}) =
+    $$
+
+    $$
+    = \sum_{k=0}^{n+1} C_{n+1}^k u^{(n+1-k)} v^{(k)}. \quad \blacksquare
+    $$
+
+* **Дифференциалы 2-го и более порядков.**
+
+* $f(x + h) - f(x) = f'(x) h + \underbrace{\alpha(h)}_{0 \text{ при } h \to 0} \cdot h$, $\qquad df(x)\langle h \rangle = f'(x) \cdot h$.
+
+* Пусть существует $f''(x)$, рассмотрим
+  
+
+  $$
+  df(x + u)\langle h \rangle - df(x)\langle h \rangle = (f'(x + u) - f'(x)) \cdot h = \left(f''(x) u + \underbrace{\alpha_1(u)}_{0 \text{ при } u \to 0} u\right) h.
+  $$
+
+* $d(df)(x)\langle u, h \rangle = f''(x) \cdot u \cdot h$.
+
+* При $u = h$ получаем:
+  
+
+  $$
+  d^2 f(x)\langle h \rangle = d(df)(x)\langle h, h \rangle = f''(x) h^2.
+  $$
+
+* **Теорема (свойства дифференциала).**
+
+* Для дифференцируемых в точке $x$ функций $u(x), v(x)$:
+
+  * **1)** $d(u \pm v)(x) = du(x) \pm dv(x)$;
+
+  * **2)** $d(uv)(x) = v(x) \, du(x) + u(x) \cdot dv(x)$;
+
+  * **3)** $d\left(\frac{u}{v}\right)(x) = \frac{v(x) \, du(x) - u(x) \cdot dv(x)}{v^2(x)}$, если $v(x) \ne 0$ *(следуют из свойств производных)*.
+
+  * **4)** Если $f(x)$ дифференцируема в точке $x_0$, и $g(y)$ дифференцируема в точке $y_0 = f(x_0)$, то *(дифференциал сложной функции)*
+    
+
+    $$
+    d(g \circ f)(x_0) = dg(y_0) \circ df(x_0).
+    $$
+
+* **Доказательство (п. 4).** $(g \circ f)'(x_0) = g'(y_0) \cdot f'(x_0)$.
+  
+
+  $$
+  d(g \circ f)(x_0)\langle h \rangle = (g \circ f)'(x_0) \cdot h = g'(y_0) \cdot \underbrace{f'(x_0) \cdot h}_{df(x_0)\langle h \rangle} = dg(y_0)\left\langle df(x_0)\langle h \rangle \right\rangle. \quad \blacksquare
+  $$
+
+### §5. Классические теоремы о дифференцируемых функциях
+
+* **Определение.** Пусть $f(x)$ определена в окрестности точки $x_0$.
+  Точка $x_0$ называется **точкой локального максимума** функции $f(x)$, если
+  
+
+  $$
+  \exists \delta > 0: \quad \forall x \in U_\delta(x_0) \quad f(x) \le f(x_0);
+  $$
+
+  
+  **локального минимума**, если
+  
+
+  $$
+  \forall x \in U_\delta(x_0) \quad f(x) \ge f(x_0);
+  $$
+
+  
+  **строгого локального максимума**, если
+  
+
+  $$
+  \forall x \in \mathring{U}_\delta(x_0) \quad f(x) < f(x_0);
+  $$
+
+  
+  **строгого локального минимума**, если
+  
+
+  $$
+  \forall x \in \mathring{U}_\delta(x_0) \quad f(x) > f(x_0).
+  $$
+
+* **Теорема Ферма (необходимое условие локального экстремума).**
+
+* Пусть $f(x)$ имеет в точке $x_0$ локальный экстремум (то есть максимум или минимум).
+  Если в точке $x_0$ функция $f(x)$ имеет производную $f'(x_0)$, то $f'(x_0) = 0$.
+
+* **Доказательство.** Пусть $x_0$ — точка локального максимума функции $f(x)$ (для минимума — аналогично), и существует
+  
+
+  $$
+  f'(x_0) = \lim_{x \to x_0} \frac{f(x) - f(x_0)}{x - x_0}.
+  $$
+
+* Тогда $\exists \delta > 0: \quad \forall x \in U_\delta(x_0) \quad f(x) - f(x_0) \le 0$.
+
+* Следовательно,
+  
+
+  $$
+  f'(x_0) = \lim_{x \to x_0 + 0} \frac{\overbrace{f(x) - f(x_0)}^{\le 0}}{\underbrace{x - x_0}_{> 0}} \le 0 \quad \text{и} \quad f'(x_0) = \lim_{x \to x_0 - 0} \frac{\overbrace{f(x) - f(x_0)}^{\le 0}}{\underbrace{x - x_0}_{< 0}} \ge 0,
+  $$
+
+  
+  то есть $f'(x_0) = 0$. $\blacksquare$
+
+* **Следствие.** Если $x_0$ — точка локального экстремума функции $f(x)$, то либо $f'(x_0) = 0$, либо $f'(x_0)$ не существует.
+  Точки, в которых $f'(x) = 0$ или не существует, называются **критическими точками** функции $f(x)$.
+
+* **Примеры:**
+
+  * $y = |x|$: $x_0 = 0$ — точка $\min$, $y'(0)$ не существует;
+
+  * $y = \sqrt[3]{x^2}$: $x_0 = 0$ — точка $\min$, $y'(0)$ не существует;
+
+  * $y = x^3$: $y'(0) = 0$, но $x_0 = 0$ не является точкой экстремума;
+
+  * $y = \sqrt[3]{x}$: $y'(0) = +\infty$, $x_0 = 0$ не является точкой экстремума.
+
+* **Теорема Ролля.**
+
+* Пусть $f(x)$ непрерывна на $[a, b]$, дифференцируема на $(a, b)$ ($f \in C[a, b] \cap D(a, b)$), и $f(a) = f(b)$.
+  Тогда $\exists c \in (a; b): \quad f'(c) = 0$.
+
+* **Доказательство.** По 2-й теореме Вейерштрасса, непрерывная на $[a, b]$ функция принимает на $[a, b]$ наибольшее и наименьшее значения, то есть $\exists x_1, x_2 \in [a, b]$:
+  
+
+  $$
+  f(x_1) = \min_{[a, b]} f(x) = m, \qquad f(x_2) = \max_{[a, b]} f(x) = M.
+  $$
+
+* Если $m = M$, то $f(x) \equiv \text{const}$ на $[a, b]$, и $f'(x) \equiv 0 \quad \forall x \in (a, b)$, $c \in (a, b)$ — любая точка.
+
+* Если $m < M$, то хотя бы одна из точек $x_1$ и $x_2$ лежит внутри $(a, b)$ (так как $f(a) = f(b)$, то не могут обе точки $x_1$ и $x_2$ быть концами отрезка).
+
+* Обозначим эту точку через $c \in (a, b)$. Она является точкой локального экстремума функции $f(x)$, и $f(x)$ дифференцируема в точке $c$. По теореме Ферма, $f'(c) = 0$. $\blacksquare$
+
+* **Следствие.** Пусть функция непрерывна и дифференцируема на $(a; b)$, $-\infty \le a < b \le +\infty$, и существуют конечные или бесконечные
+  
+
+  $$
+  \lim_{x \to a + 0} f(x) = \lim_{x \to b - 0} f(x).
+  $$
+
+  
+  Тогда $\exists c \in (a; b): \quad f'(c) = 0$. *(Упражнение, №1237 из Демидовича.)*
+
+* **Теорема Лагранжа (о конечных приращениях).**
+
+* Пусть $f(x)$ непрерывна на $[a, b]$ и дифференцируема на $(a; b)$. Тогда $\exists c \in (a; b)$:
+  
+
+  $$
+  f(b) - f(a) = f'(c) \cdot (b - a).
+  $$
+
+* **Геометрическая иллюстрация.**
+  $\operatorname{tg} \alpha = \frac{f(b) - f(a)}{b - a}$, $\alpha$ — угол между секущей $AB$ и положительной полуосью $Ox$, $A(a; f(a))$, $B(b; f(b))$.
+  $f'(c) = \operatorname{tg} \varphi$, $\varphi$ — угол между касательной к графику в точке $M(c; f(c))$ и положительной полуосью $Ox$.
+  Существует точка $c \in (a, b)$, в которой касательная $\parallel$ секущей $AB$, $\varphi = \alpha$.
+
+* **Замечание.** Если $f(a) = f(b)$, получаем теорему Ролля.
+
+* Теорема Лагранжа следует из более общей **теоремы Коши**:
+
+* **Теорема Коши (о конечных приращениях).**
+
+* Пусть функции $f(x)$ и $g(x)$ непрерывны на $[a, b]$, дифференцируемы на $(a; b)$, и $g'(x) \ne 0 \quad \forall x \in (a; b)$. Тогда $\exists c \in (a; b)$:
+  
+
+  $$
+  \frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)}.
+  $$
+
+* **Доказательство теоремы Коши.**
+
+* Заметим, что $g(b) - g(a) \ne 0$ (иначе по теореме Ролля $g'(c) = 0$ для некоторого $c \in (a, b)$).
+
+* Рассмотрим вспомогательную функцию
+  
+
+  $$
+  F(x) = f(x) - k g(x),
+  $$
+
+  
+  $F(x)$ непрерывна на $[a, b]$ и дифференцируема на $(a, b)$, а число $k \in \mathbb{R}$ мы подберём так, чтобы $F(x)$ удовлетворяла условию теоремы Ролля: $F(a) = F(b)$:
+  
+
+  $$
+  f(a) - k \cdot g(a) = f(b) - k \cdot g(b)
+  $$
+
+  $$
+  k \underbrace{(g(b) - g(a))}_{\ne 0} = f(b) - f(a), \qquad k = \frac{f(b) - f(a)}{g(b) - g(a)}.
+  $$
+
+* Получаем
+  
+
+  $$
+  F(x) = f(x) - \frac{f(b) - f(a)}{g(b) - g(a)} \cdot g(x), \qquad F(a) = F(b).
+  $$
+
+* По теореме Ролля, $\exists c \in (a, b): \quad F'(c) = 0$. Но $F'(x) = f'(x) - k g'(x)$, то есть
+  
+
+  $$
+  f'(c) - k \cdot g'(c) = 0, \qquad f'(c) = k \cdot g'(c).
+  $$
+
+* Так как $g'(c) \ne 0$, то
+  
+
+  $$
+  \frac{f'(c)}{g'(c)} = k = \frac{f(b) - f(a)}{g(b) - g(a)}. \quad \blacksquare
+  $$
+
+* **Геометрическая иллюстрация теоремы Коши.**
+  $\begin{cases} x = g(t) \\ y = f(t) \end{cases}$, $a \le t \le b$:
+  $\operatorname{tg} \alpha = \frac{f(b) - f(a)}{g(b) - g(a)}$, $\quad \operatorname{tg} \varphi = \left.y'_x\right|_{t = c} = \left.\frac{y'_t}{x'_t}\right|_{t = c} = \frac{f'(c)}{g'(c)}$.
+  $\exists c \in (a; b): \quad \varphi = \alpha$, касательная $\parallel$ секущей $AB$.
+
+* **Доказательство теоремы Лагранжа.** Положим в теореме Коши $g(x) = x$, $g'(x) \equiv 1 \ne 0 \quad \forall x$. Тогда $\exists c \in (a; b)$:
+  
+
+  $$
+  \frac{f(b) - f(a)}{b - a} = \frac{f'(c)}{1}. \quad \blacksquare
+  $$
+
+* **Пример.** Если $f(x)$ непрерывна и дифференцируема на $(a, b)$, $-\infty \le a < b \le +\infty$, и $\exists M > 0: \quad \forall x \in (a, b) \quad |f'(x)| \le M$, то
+  
+
+  $$
+  \forall x, y \in (a, b) \quad |f(x) - f(y)| \le M |x - y| \quad (\text{условие Липшица}).
+  $$
+
+* **Доказательство.** Пусть $x, y \in (a, b)$ — произвольные, $y < x$.
+  Тогда $f(t)$ непрерывна на $[y; x]$ и дифференцируема на $(y; x)$. По теореме Лагранжа, $\exists c \in (y; x) \subset (a; b)$:
+  
+
+  $$
+  f(x) - f(y) = f'(c) \cdot (x - y),
+  $$
+
+  $$
+  |f(x) - f(y)| = |f'(c)| \cdot |x - y| \le M \cdot |x - y|. \quad \blacksquare
+  $$
+
+* **Упражнение.** Доказать, что $\forall x, y \in \mathbb{R}$
+  
+
+  $$
+  \left|\sin^{2026}(\cos x) - \sin^{2026}(\cos y)\right| \le 2026 \cdot |x - y|.
+  $$
+
+* **Следствие из теоремы Лагранжа.**
+
+* Пусть $f(x)$ непрерывна на $\langle a; b \rangle$ и дифференцируема на $(a, b)$ ($-\infty \le a < b \le +\infty$), и пусть $f'(x) = 0 \quad \forall x \in (a, b)$.
+  Тогда $\exists k \in \mathbb{R}: \quad f(x) \equiv k \quad \forall x \in \langle a; b \rangle$.
+
+* **Доказательство.** Пусть $x_1, x_2 \in \langle a, b \rangle$ — 2 произвольные точки, $x_1 < x_2$. Так как $f(x)$ непрерывна на $[x_1; x_2]$ и дифференцируема на $(x_1; x_2)$, то
